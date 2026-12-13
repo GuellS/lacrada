@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Lacrada (rediseño) */
+  --fondo: #fff8ef;
+  --papel: #fffdf9;
+  --rosa-suave: #f7e5e6;
+  --tinta: #451328;
+  --secundario: #67414b;
+  --vino: #891339;
+  --cereza: #c81443;
+  --cereza-activo: #a10e35;
+  --oro: #ebc57f;
+  --borde: #8b6471;
+  --error: #b42318;
+  --exito: #1d6649;
+
+  /* Aliases compatibles con componentes existentes */
+  --wine: var(--tinta);
+  --seal: var(--cereza);
+  --seal-dark: var(--cereza-activo);
+  --rose: #ecd9dc;
+  --rose-soft: var(--rosa-suave);
+  --paper: var(--fondo);
+  --paper-warm: var(--papel);
+  --ink: #2a1520;
+  --ink-muted: var(--secundario);
+  --gold: var(--oro);
+  --white: #ffffff;
+  --ring: rgba(200, 20, 67, 0.28);
+}
+
+@theme inline {
+  --color-wine: var(--wine);
+  --color-seal: var(--seal);
+  --color-seal-dark: var(--seal-dark);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-gold: var(--gold);
+  --color-white: var(--white);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-nunito-sans);
+  --font-hand: var(--font-caveat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--font-nunito-sans), "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #f3d7de;
+  color: var(--tinta);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vino);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility for the paper grain feel */
+.paper-surface {
+  background-color: var(--paper-warm);
+  background-image:
+    radial-gradient(ellipse at top, rgba(247, 220, 226, 0.55), transparent 60%),
+    linear-gradient(180deg, #fffaf9 0%, #fff4f6 100%);
+}
+
+.section-shell {
+  margin-inline: auto;
+  width: min(1120px, calc(100% - 2.5rem));
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    width: min(1120px, calc(100% - 4rem));
+  }
+}
+
+/* Lacrada letter-site motion */
+@keyframes lacrada-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(var(--sway, 24px), -120vh, 0) rotate(150deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lacrada-rise-heart {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-96px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes lacrada-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lacrada-soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes lacrada-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes lacrada-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.letter-site {
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: var(--soft) transparent;
+}

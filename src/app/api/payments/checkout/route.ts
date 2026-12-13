@@ -1,0 +1,147 @@
+import { NextResponse } from "next/server";
+import { randomUUID } from "crypto";
+import { createServiceClient } from "@/lib/supabase/server";
+import { ensureSupabaseConfigured, getCartaByIdForEdit, recordEvent } from "@/lib/letters/service";
+import { getPlanById, getPlanPriceUsdCents, getAppUrl } from "@/lib/payments/config";
+import { getPaymentProvider } from "@/lib/payments";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { buildCartaLinks, renderPaymentStartedEmail, sendEmail } from "@/lib/email/resend";
+import type { LetterDraft } from "@/lib/letter/types";
+
+function getToken(request: Request) {
+  const auth = request.headers.get("authorization") || "";
+  if (auth.toLowerCase().startsWith("bearer ")) return auth.slice(7).trim();
+  return null;
+}
+
+function maskEmail(email: string) {
+  const [user, domain] = email.split("@");
+  if (!domain) return "***";
+  return `${user.slice(0, 2)}***@${domain}`;
+}
+
+export async function POST(request: Request) {
+  try {
+    ensureSupabaseConfigured();
+    const ip = getClientIp(request);
+    const rl = rateLimit({ key: `checkout:${ip}`, limit: 12, windowMs: 10 * 60 * 1000 });
+    if (!rl.ok) return rateLimitResponse(rl.resetAt);
+
+    const token = getToken(request);
+    if (!token) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+
+    const body = (await request.json()) as {
+      cartaId?: string;
+      planId?: string;
+      email?: string;
+    };
+    const cartaId = body.cartaId;
+    const planId = body.planId;
+    const email = (body.email || "").trim().toLowerCase();
+
+    if (!cartaId || !planId) {
+      return NextResponse.json({ error: "Faltan datos." }, { status: 400 });
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json({ error: "Ingresa un correo válido." }, { status: 400 });
+    }
+
+    const plan = getPlanById(planId);
+    if (!plan || (planId !== "esencial" && planId !== "especial")) {
+      return NextResponse.json({ error: "Plan inválido." }, { status: 400 });
+    }
+
+    const carta = await getCartaByIdForEdit(cartaId, token);
+    if (!carta) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+    if (carta.estado === "pagada") {
+      return NextResponse.json({ error: "Esta carta ya está pagada." }, { status: 409 });
+    }
+    if (carta.estado === "bloqueada") {
+      return NextResponse.json({ error: "Esta carta está bloqueada." }, { status: 403 });
+    }
+
+    const amount = getPlanPriceUsdCents(planId); // SERVER-SIDE price
+    const currency = "USD";
+    const referencia = randomUUID();
+    const provider = getPaymentProvider();
+
+    const supabase = createServiceClient();
+    // Persist pending payment before redirecting to provider.
+    const { data: pago, error: pagoError } = await supabase
+      .from("pagos")
+      .insert({
+        carta_id: carta.id,
+        referencia,
+        pasarela: provider.name,
+        monto: amount,
+        moneda: currency,
+        estado: "pendiente",
+        evento: { plan_id: planId },
+      })
+      .select("id, referencia")
+      .single();
+
+    if (pagoError || !pago) {
+      return NextResponse.json({ error: pagoError?.message || "No se pudo iniciar el pago." }, { status: 500 });
+    }
+
+    await supabase
+      .from("cartas")
+      .update({ plan: planId, email, estado: "pendiente" })
+      .eq("id", carta.id);
+
+    const appUrl = getAppUrl();
+    const checkout = await provider.createCheckout({
+      cartaId: carta.id,
+      planId,
+      email,
+      currency,
+      amountCents: amount,
+      successUrl: `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}`,
+      cancelUrl: `${appUrl}/crear/${carta.plantilla}?pago=cancelado`,
+    });
+
+    await supabase
+      .from("pagos")
+      .update({
+        transaccion_id: checkout.checkoutId,
+        evento: { plan_id: planId, checkout_id: checkout.checkoutId, provider: provider.name },
+      })
+      .eq("id", pago.id);
+
+    await recordEvent(carta.id, "pago_iniciado", { plan_id: planId, referencia, provider: provider.name });
+
+    // Best-effort backup email with private edit link (token is known only here).
+    try {
+      const links = buildCartaLinks(carta.slug, token);
+      const draft = (carta.contenido || {}) as Partial<LetterDraft>;
+      const backup = renderPaymentStartedEmail({
+        recipientName: draft.recipientName,
+        editUrl: links.editUrl,
+      });
+      const sent = await sendEmail({ to: email, ...backup });
+      await recordEvent(carta.id, sent.ok ? "email_respaldo_enviado" : "email_respaldo_error", {
+        to: maskEmail(email),
+        error: sent.error,
+      });
+    } catch (e) {
+      await recordEvent(carta.id, "email_respaldo_error", {
+        error: e instanceof Error ? e.message : "Error desconocido",
+      });
+    }
+
+    return NextResponse.json({
+      ok: true,
+      referencia,
+      checkoutUrl: checkout.checkoutUrl,
+      transactionId: checkout.checkoutId,
+      provider: provider.name,
+      amount,
+      currency,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Error al iniciar el pago.";
+    const status = message.includes("Supabase no está configurado") ? 503 : 500;
+    return NextResponse.json({ error: message }, { status });
+  }
+}

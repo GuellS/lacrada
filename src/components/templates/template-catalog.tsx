@@ -1,0 +1,174 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { Template } from "@/config/templates";
+import { copy } from "@/content/es";
+
+type Props = {
+  templates: Template[];
+  showNotes?: boolean;
+};
+
+const notes: Record<string, string> = {
+  "pedida-noviazgo": "Incluye botones de respuesta: “Sí” y “Claro que sí”.",
+  "san-valentin": "También funciona para Amor y Amistad.",
+  "a-distancia": "Ideal para cerrar la distancia con palabras.",
+};
+
+function motif(template: Template) {
+  switch (template.id) {
+    case "aniversario":
+      return <span className="text-[11px] tracking-[0.35em] text-[#C9A45C]">— ♥ —</span>;
+    case "san-valentin":
+      return <span className="text-lg text-[#D94B72]">♥</span>;
+    case "pedida-noviazgo":
+      return <span className="font-hand text-base text-[#8A6230]">¿Quieres?</span>;
+    case "perdoname":
+      return <span className="text-sm text-[#7FA6C4]">❦</span>;
+    case "cumpleanos-amor":
+      return <span className="text-sm text-[#D88A5B]">✦ ✧</span>;
+    case "a-distancia":
+      return <span className="text-[11px] tracking-[0.2em] text-[#8C7AB8]">· · · ✈ · · ·</span>;
+  }
+}
+
+function EnvelopeThumb({ template }: { template: Template }) {
+  const dark = template.id === "pedida-noviazgo" || template.id === "perdoname" || template.id === "cumpleanos-amor" || template.id === "a-distancia";
+  const ink = dark ? "#451328" : "#FFF7F8";
+  const seal = template.id === "pedida-noviazgo" ? "#D4AE62" : "#EBC57F";
+  return (
+    <div className="relative mx-auto aspect-[1.65/1] w-full max-w-[280px]">
+      <div className="absolute inset-0 rounded-[5px] shadow-[0_10px_20px_rgba(69,19,40,0.12)]" style={{ backgroundColor: template.envelopeColor }} />
+      <svg viewBox="0 0 320 194" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L160 118 L320 0" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+        <path d="M0 194 L160 104 L320 194" fill="rgba(0,0,0,0.06)" />
+        <path d="M0 194 L160 104 L320 194" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
+        <path d="M2 2 L160 118 L318 2" fill="rgba(255,255,255,0.18)" />
+      </svg>
+      <div className="absolute left-1/2 top-[52%] z-10 -translate-x-1/2 -translate-y-1/2">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full shadow-[0_4px_10px_rgba(40,16,8,0.25)]" style={{ background: `radial-gradient(circle at 35% 30%, #FBE7A8, ${seal} 45%, #B07A3A)` }}>
+          <span className="text-sm text-[#A86A31]">♥</span>
+        </div>
+      </div>
+      <div className="absolute inset-x-0 bottom-4 text-center">
+        <p className="font-hand text-lg" style={{ color: ink, opacity: 0.9 }}>
+          <span style={{ opacity: 0.7 }}>Para: </span>{template.sample.to}
+        </p>
+      </div>
+      <div className="absolute left-3 top-3">{motif(template)}</div>
+    </div>
+  );
+}
+
+export function TemplateCatalog({ templates, showNotes = false }: Props) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  const openTemplate = templates.find((t) => t.id === openId) || null;
+
+  useEffect(() => {
+    if (openId) {
+      closeRef.current?.focus();
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setOpenId(null);
+      };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }
+    if (lastTrigger.current) lastTrigger.current.focus();
+  }, [openId]);
+
+  return (
+    <>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {templates.map((template) => (
+          <article
+            key={template.id}
+            className="flex flex-col rounded-[1.5rem] border border-[#EADCDD] bg-[#FFFDF9] p-5 shadow-[0_2px_10px_rgba(69,19,40,0.04)]"
+          >
+            <div className="rounded-[1.25rem] p-5" style={{ backgroundColor: template.paperColor }}>
+              <EnvelopeThumb template={template} />
+            </div>
+
+            <div className="mt-5 flex items-start justify-between gap-3">
+              <h2 className="font-display text-2xl leading-tight text-[#451328]">{template.name}</h2>
+              <span
+                className="mt-1 inline-block h-3 w-3 shrink-0 rounded-full ring-2 ring-white"
+                style={{ backgroundColor: template.envelopeColor }}
+                aria-label={`Color de plantilla: ${template.name}`}
+                title={template.name}
+              />
+            </div>
+            <p className="mt-2 text-base leading-7 text-[#67414B]">{template.shortDescription}</p>
+            {showNotes && notes[template.id] && (
+              <p className="mt-2 text-sm leading-6 text-[#6A4F58]">{notes[template.id]}</p>
+            )}
+
+            <div className="mt-6 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={(e) => {
+                  lastTrigger.current = e.currentTarget;
+                  setOpenId(template.id);
+                }}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] bg-white px-4 py-3 text-sm font-bold text-[#451328] transition-colors hover:bg-[#F7E5E6]"
+              >
+                {copy.templates.viewExample}
+              </button>
+              <Link
+                href={`/crear/${template.id}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C81443] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#A10E35]"
+              >
+                {copy.templates.useTemplate}
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {openTemplate && (
+        <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={`Ejemplo: ${openTemplate.name}`}>
+          <button type="button" className="absolute inset-0 bg-[#2A1520]/40" aria-label="Cerrar ejemplo" onClick={() => setOpenId(null)} />
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[2rem] border border-[#ECDADF] bg-[#FFFDF9] p-5 shadow-[0_-10px_40px_rgba(42,21,32,0.18)] sm:bottom-6 sm:rounded-[2rem] sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-bold tracking-[0.12em] text-[#891339] uppercase">Ejemplo</p>
+                <h3 className="mt-2 font-display text-3xl tracking-[-0.02em] text-[#451328]">{openTemplate.name}</h3>
+                <p className="mt-2 text-base leading-7 text-[#67414B]">{openTemplate.shortDescription}</p>
+              </div>
+              <button ref={closeRef} type="button" onClick={() => setOpenId(null)} className="min-h-11 rounded-full px-3 text-sm font-semibold text-[#67414B] hover:bg-[#F7E5E6]">
+                Cerrar
+              </button>
+            </div>
+
+            <div className="mt-5 rounded-[1.5rem] p-6 sm:p-8" style={{ backgroundColor: openTemplate.paperColor }}>
+              <div className="mx-auto max-w-md rounded-[6px] border border-[#ECDDD8] bg-[#FFFDF9] px-6 py-7 shadow-[0_10px_24px_rgba(69,19,40,0.10)]">
+                <p className="font-hand text-2xl text-[#891339]">Para: {openTemplate.sample.to}</p>
+                <p className="mt-4 font-display text-3xl leading-tight text-[#451328]">{openTemplate.sample.title}</p>
+                <p className="mt-4 text-base leading-8 text-[#3A252C]">{openTemplate.sample.message}</p>
+                <p className="mt-6 font-hand text-xl text-[#67414B]">{openTemplate.sample.from}</p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={`/crear/${openTemplate.id}`}
+                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#C81443] px-6 py-3 text-base font-bold text-white hover:bg-[#A10E35]"
+              >
+                Usar esta plantilla
+              </Link>
+              <Link
+                href={`/demo/${openTemplate.id}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] px-6 py-3 text-base font-bold text-[#451328] hover:bg-[#F7E5E6]"
+              >
+                Ver demo completa
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
