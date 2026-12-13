@@ -243,9 +243,9 @@ export function HeroScrollIntro() {
 
           <div data-anim="inner" className="section-shell relative z-10 flex min-h-[100svh] items-center justify-center py-10">
             {/* SCENE 1: COVER */}
-            <div data-scene="cover" className="absolute inset-x-0 top-1/2 mx-auto w-full max-w-4xl -translate-y-1/2 px-5 text-center">
-              <p className="text-xs font-bold tracking-[0.14em] text-[#891339] uppercase sm:text-sm">Tienes una página esperándote</p>
-              <div className="mx-auto mt-5 w-full max-w-[24rem] sm:mt-7 sm:max-w-[28rem]">
+            <div data-scene="cover" className="absolute inset-x-0 top-[47%] mx-auto w-full max-w-4xl -translate-y-1/2 px-4 text-center sm:top-1/2 sm:px-5">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-[#891339] uppercase sm:text-sm">Tienes una página esperándote</p>
+              <div className="mx-auto mt-3 w-full max-w-[17rem] sm:mt-7 sm:max-w-[28rem]">
                 <div data-anim="envelope-wrap" className="relative mx-auto w-full will-change-transform" style={{ transformStyle: "preserve-3d" }}>
                   <div data-anim="envelope-float" className="relative" style={{ transformStyle: "preserve-3d" }}>
                     <div className="relative mx-auto aspect-[1.65/1] w-full">
@@ -274,7 +274,7 @@ export function HeroScrollIntro() {
                         </svg>
 
                         <div data-anim="seal" className="absolute left-1/2 top-[88%] z-40 -translate-x-1/2 -translate-y-1/2">
-                          <svg viewBox="0 0 64 64" className="h-14 w-14 drop-shadow-[0_10px_14px_rgba(50,20,10,0.35)] sm:h-16 sm:w-16" aria-hidden="true">
+                          <svg viewBox="0 0 64 64" className="h-12 w-12 drop-shadow-[0_10px_14px_rgba(50,20,10,0.35)] sm:h-16 sm:w-16" aria-hidden="true">
                             <defs>
                               <radialGradient id="heart3d" cx="35%" cy="30%" r="75%">
                                 <stop offset="0%" stopColor="#FBE7A8" />
@@ -343,22 +343,22 @@ export function HeroScrollIntro() {
                       </div>
 
                       <div className="absolute left-1/2 top-[72%] z-30 -translate-x-1/2 text-center">
-                        <p className="font-hand text-[1.35rem] text-[#F6DDE4] sm:text-2xl">Para: Sofi</p>
+                        <p className="font-hand text-[1.2rem] text-[#F6DDE4] sm:text-2xl">Para: Sofi</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-5 font-hand text-xl text-[#891339] sm:mt-6 sm:text-2xl">Mi persona favorita</p>
-              <p className="mx-auto mt-2 max-w-lg font-display text-xl leading-tight tracking-[-0.02em] text-[#451328] sm:mt-3 sm:text-3xl">
+              <p className="mt-4 font-hand text-lg text-[#891339] sm:mt-6 sm:text-2xl">Mi persona favorita</p>
+              <p className="mx-auto mt-2 max-w-[18rem] font-display text-[1.35rem] leading-tight tracking-[-0.02em] text-[#451328] sm:mt-3 sm:max-w-lg sm:text-3xl">
                 Una historia que sigo eligiendo, todos los días.
               </p>
-              <div data-anim="cover-hint" className="mt-6 flex flex-col items-center gap-2 sm:mt-7">
-                <button type="button" onClick={() => scrollToProgress(0.4)} className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#C81442] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,20,66,0.22)] transition-colors hover:bg-[#A10E35] sm:min-h-[52px] sm:px-8 sm:text-base">
+              <div data-anim="cover-hint" className="mt-4 flex flex-col items-center gap-2 sm:mt-7">
+                <button type="button" onClick={() => scrollToProgress(0.4)} className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#C81442] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,20,66,0.22)] transition-colors hover:bg-[#A10E35] sm:min-h-[52px] sm:px-8 sm:text-base">
                   Abrir mi página
                 </button>
-                <p data-anim="scroll-hint" className="text-xs text-[#8A6A73] sm:text-sm">o desliza para abrir</p>
+                <p data-anim="scroll-hint" className="text-[11px] text-[#8A6A73] sm:text-sm">o desliza para abrir</p>
               </div>
             </div>
 
