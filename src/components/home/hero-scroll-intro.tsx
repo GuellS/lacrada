@@ -243,9 +243,13 @@ export function HeroScrollIntro() {
 
           <div data-anim="inner" className="section-shell relative z-10 flex min-h-[100svh] items-center justify-center py-10">
             {/* SCENE 1: COVER */}
-            <div data-scene="cover" className="absolute inset-x-0 top-[47%] mx-auto w-full max-w-4xl -translate-y-1/2 px-4 text-center sm:top-1/2 sm:px-5">
-              <p className="text-[11px] font-bold tracking-[0.14em] text-[#891339] uppercase sm:text-sm">Tienes una página esperándote</p>
-              <div className="mx-auto mt-3 w-full max-w-[17rem] sm:mt-7 sm:max-w-[28rem]">
+            <div data-scene="cover" className="absolute inset-x-0 top-[47%] mx-auto w-full max-w-4xl -translate-y-1/2 px-4 text-center max-sm:top-0 max-sm:flex max-sm:h-full max-sm:translate-y-0 max-sm:flex-col max-sm:items-center max-sm:justify-center short-landscape:top-0 short-landscape:flex short-landscape:h-full short-landscape:translate-y-0 short-landscape:flex-col short-landscape:items-center short-landscape:justify-center sm:top-1/2 sm:px-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 -z-10 hidden h-[125%] w-[160%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,248,239,0.94)_0%,rgba(255,248,239,0.78)_40%,rgba(255,248,239,0)_70%)] short-landscape:hidden sm:hidden max-sm:block"
+              />
+              <p className="text-[11px] font-bold tracking-[0.14em] text-[#891339] uppercase short-landscape:text-[9px] sm:text-sm">Tienes una página esperándote</p>
+              <div className="mx-auto mt-3 w-full max-w-[19rem] short-landscape:mt-1 short-landscape:max-w-[13rem] sm:mt-7 sm:max-w-[28rem]">
                 <div data-anim="envelope-wrap" className="relative mx-auto w-full will-change-transform" style={{ transformStyle: "preserve-3d" }}>
                   <div data-anim="envelope-float" className="relative" style={{ transformStyle: "preserve-3d" }}>
                     <div className="relative mx-auto aspect-[1.65/1] w-full">
@@ -350,28 +354,28 @@ export function HeroScrollIntro() {
                 </div>
               </div>
 
-              <p className="mt-4 font-hand text-lg text-[#891339] sm:mt-6 sm:text-2xl">Mi persona favorita</p>
-              <p className="mx-auto mt-2 max-w-[18rem] font-display text-[1.35rem] leading-tight tracking-[-0.02em] text-[#451328] sm:mt-3 sm:max-w-lg sm:text-3xl">
+              <p className="mt-4 font-hand text-lg text-[#891339] short-landscape:mt-2 short-landscape:text-base sm:mt-6 sm:text-2xl">Mi persona favorita</p>
+              <p className="mx-auto mt-2 max-w-[18rem] font-display text-[1.35rem] leading-tight tracking-[-0.02em] text-[#451328] short-landscape:mt-1 short-landscape:max-w-[26rem] short-landscape:text-base sm:mt-3 sm:max-w-lg sm:text-3xl">
                 Una historia que sigo eligiendo, todos los días.
               </p>
-              <div data-anim="cover-hint" className="mt-4 flex flex-col items-center gap-2 sm:mt-7">
-                <button type="button" onClick={() => scrollToProgress(0.4)} className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#C81442] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,20,66,0.22)] transition-colors hover:bg-[#A10E35] sm:min-h-[52px] sm:px-8 sm:text-base">
+              <div data-anim="cover-hint" className="mt-4 flex flex-col items-center gap-2 short-landscape:mt-1 sm:mt-7">
+                <button type="button" onClick={() => scrollToProgress(0.4)} className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#C81442] px-7 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(200,20,66,0.22)] transition-colors hover:bg-[#A10E35] short-landscape:min-h-[40px] short-landscape:py-2 short-landscape:text-xs sm:min-h-[52px] sm:px-8 sm:text-base">
                   Abrir mi página
                 </button>
-                <p data-anim="scroll-hint" className="text-[11px] text-[#8A6A73] sm:text-sm">o desliza para abrir</p>
+                <p data-anim="scroll-hint" className="text-[11px] text-[#8A6A73] short-landscape:hidden sm:text-sm">o desliza para abrir</p>
               </div>
             </div>
 
             {/* SCENE 2: LETTER */}
-            <div data-scene="letter" className="absolute inset-x-0 top-1/2 mx-auto w-full max-w-2xl -translate-y-1/2 px-5">
-              <div className="mx-auto max-w-xl rounded-[1.75rem] border border-[#ECDDD8] bg-[#FFFDF9]/95 p-6 shadow-[0_20px_50px_rgba(69,19,40,0.12)] sm:p-8">
-                <p className="text-xs font-bold tracking-[0.14em] text-[#891339] uppercase sm:text-sm">Una página hecha para Sofi</p>
-                <h2 className="mt-3 font-display text-3xl leading-tight tracking-[-0.02em] text-[#451328] sm:text-4xl">Un año más contigo</h2>
-                <p className="mt-2 font-hand text-xl text-[#891339] sm:text-2xl">Juntos desde el 14 de febrero de 2022</p>
-                <div className="mt-5 space-y-4 text-[0.98rem] leading-7 text-[#4A3038] sm:mt-6 sm:text-[1.02rem] sm:leading-8">
+            <div data-scene="letter" className="absolute inset-x-0 top-1/2 mx-auto w-full max-w-2xl -translate-y-1/2 px-4 max-sm:top-0 max-sm:flex max-sm:h-full max-sm:translate-y-0 max-sm:items-center max-sm:justify-center short-landscape:top-0 short-landscape:flex short-landscape:h-full short-landscape:translate-y-0 short-landscape:items-center short-landscape:justify-center sm:px-5">
+              <div className="mx-auto max-w-xl rounded-[1.5rem] border border-[#ECDDD8] bg-[#FFFDF9]/95 p-4 shadow-[0_20px_50px_rgba(69,19,40,0.12)] short-landscape:p-3 sm:rounded-[1.75rem] sm:p-8">
+                <p className="text-[11px] font-bold tracking-[0.14em] text-[#891339] uppercase sm:text-sm">Una página hecha para Sofi</p>
+                <h2 className="mt-2 font-display text-2xl leading-tight tracking-[-0.02em] text-[#451328] short-landscape:mt-1 short-landscape:text-lg sm:mt-3 sm:text-4xl">Un año más contigo</h2>
+                <p className="mt-1.5 font-hand text-base text-[#891339] short-landscape:mt-1 short-landscape:text-sm sm:mt-2 sm:text-2xl">Juntos desde el 14 de febrero de 2022</p>
+                <div className="mt-3 space-y-3 text-[0.86rem] leading-[1.6] text-[#4A3038] short-landscape:mt-2 short-landscape:text-[0.72rem] short-landscape:leading-[1.45] sm:mt-6 sm:space-y-4 sm:text-[1.02rem] sm:leading-8">
                   {MESSAGE.split("\n\n").map((p) => <p key={p}>{p}</p>)}
                 </div>
-                <p className="mt-6 font-hand text-2xl text-[#891339] sm:text-3xl">Con todo mi amor, Santy</p>
+                <p className="mt-4 font-hand text-lg text-[#891339] short-landscape:mt-2 short-landscape:text-base sm:mt-6 sm:text-3xl">Con todo mi amor, Santy</p>
               </div>
             </div>
 

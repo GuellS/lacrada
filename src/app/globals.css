@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Variantes exclusivas de móvil. No aplican en escritorio ni tableta vertical. */
+@custom-variant phone (@media (max-width: 639px));
+@custom-variant short-landscape (@media (orientation: landscape) and (max-height: 520px));
+
 :root {
   /* Paleta Lacrada (rediseño) */
   --fondo: #fff8ef;
