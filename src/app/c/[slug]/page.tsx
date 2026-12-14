@@ -60,12 +60,29 @@ async function CartaPublicaContent({ params }: Props) {
 
   const draft = result.carta.contenido as LetterDraft;
 
+  const storagePhotos = result.fotos
+    .map((f) => ({ id: f.id, url: f.url, pie: f.pie ?? "", orden: f.orden ?? 0 }))
+    .filter((f): f is { id: string; url: string; pie: string; orden: number } => typeof f.url === "string" && f.url.length > 0);
+
+  const draftPhotos = Array.isArray(draft.photos)
+    ? (draft.photos as Array<Record<string, unknown>>)
+        .map((p, i) => ({
+          id: typeof p?.id === "string" ? p.id : `draft-${i}`,
+          url: typeof p?.dataUrl === "string" ? p.dataUrl : typeof p?.url === "string" ? p.url : "",
+          pie: typeof p?.caption === "string" ? p.caption : typeof p?.pie === "string" ? p.pie : "",
+          orden: i,
+        }))
+        .filter((p) => p.url.length > 0)
+    : [];
+
+  const fotos = storagePhotos.length > 0 ? storagePhotos : draftPhotos;
+
   return (
     <main>
       <PublicLetter
         draft={draft}
         templateId={result.carta.plantilla}
-        photos={result.fotos}
+        photos={fotos}
       />
     </main>
   );
