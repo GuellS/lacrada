@@ -1,9 +1,10 @@
-export const siteConfig = {
+﻿export const siteConfig = {
   name: "Lacrada",
-  tagline: "Escríbelo. Séllalo. Que lo abra.",
+  tagline: "EscrÃ­belo. SÃ©llalo. Que lo abra.",
   description:
-    "Crea una carta de amor digital, personalízala con fotos y recuerdos, y compártela con un enlace único. Para quien quieras, en cualquier lugar.",
+    "Crea una carta de amor digital, personalÃ­zala con fotos y recuerdos, y compÃ¡rtela con un enlace Ãºnico. Para quien quieras, en cualquier lugar.",
   url: "https://lacrada.com",
   locale: "es",
-  supportEmail: "hola@lacrada.com",
+  supportEmail: "lacradasoporte@gmail.com",
 } as const;
+

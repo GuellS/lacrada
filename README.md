@@ -1,33 +1,33 @@
-# Lacrada
+﻿# Lacrada
 
-**Escríbelo. Séllalo. Que lo abra.**
+**EscrÃ­belo. SÃ©llalo. Que lo abra.**
 
-Lacrada es una web para crear páginas-carta de amor digitales a partir de plantillas, pagar y compartirlas con un enlace único. Está pensada para personas hispanohablantes (Latinoamérica, España y latinos en Estados Unidos) y diseñada primero para celular.
+Lacrada es una web para crear pÃ¡ginas-carta de amor digitales a partir de plantillas, pagar y compartirlas con un enlace Ãºnico. EstÃ¡ pensada para personas hispanohablantes (LatinoamÃ©rica, EspaÃ±a y latinos en Estados Unidos) y diseÃ±ada primero para celular.
 
 ## Estado real del proyecto
 
-Implementado en código:
+Implementado en cÃ³digo:
 
 - Home, plantillas, demos y editor mobile-first con vista previa.
-- 6 plantillas: aniversario, San Valentín, pedida de noviazgo, perdóname, cumpleaños y a distancia.
-- Mini-página con portada tipo sobre, adornos/partículas, fotos, recuerdos, mensaje secreto y widgets interactivos.
-- Borrador local (`localStorage`) + sincronización con Supabase.
+- 6 plantillas: aniversario, San ValentÃ­n, pedida de noviazgo, perdÃ³name, cumpleaÃ±os y a distancia.
+- Mini-pÃ¡gina con portada tipo sobre, adornos/partÃ­culas, fotos, recuerdos, mensaje secreto y widgets interactivos.
+- Borrador local (`localStorage`) + sincronizaciÃ³n con Supabase.
 - Supabase: tablas `cartas`, `fotos`, `pagos`, `eventos`, RLS, bucket privado `cartas-fotos`.
 - Pago server-side con interfaz `PaymentProvider` (Paddle implementado; dLocal Go implementado a nivel de proveedor, pendiente de credenciales/prueba sandbox).
-- Webhook firmado + validación de monto/moneda/referencia + idempotencia. **Solo el webhook activa la carta**.
-- Página pública `/c/[slug]`: no expone contenido si no está pagada/vigente; fotos por URLs firmadas.
-- Flujo post-pago `/listo/[id]`: verifica estado real, muestra enlace, QR, WhatsApp y enlace privado de edición.
-- Correo transaccional por Resend (al aprobar pago) con enlace público + enlace privado de edición.
-- Recuperación/edición por token: `/editar/[token]`.
-- Admin mínimo protegido por `ADMIN_SECRET`: buscar carta, ver pagos, reenviar correo.
-- Rate limiting básico en APIs sensibles.
+- Webhook firmado + validaciÃ³n de monto/moneda/referencia + idempotencia. **Solo el webhook activa la carta**.
+- PÃ¡gina pÃºblica `/c/[slug]`: no expone contenido si no estÃ¡ pagada/vigente; fotos por URLs firmadas.
+- Flujo post-pago `/listo/[id]`: verifica estado real, muestra enlace, QR, WhatsApp y enlace privado de ediciÃ³n.
+- Correo transaccional por Resend (al aprobar pago) con enlace pÃºblico + enlace privado de ediciÃ³n.
+- RecuperaciÃ³n/ediciÃ³n por token: `/editar/[token]`.
+- Admin mÃ­nimo protegido por `ADMIN_SECRET`: buscar carta, ver pagos, reenviar correo.
+- Rate limiting bÃ¡sico en APIs sensibles.
 - Limpieza de borradores viejos: `GET /api/cron/cleanup` (Bearer `CRON_SECRET` o `ADMIN_SECRET`).
-- Legales: términos, privacidad, reembolsos y reporte.
-- SEO técnico: `robots.ts`, `sitemap.ts`, `opengraph-image`, `noindex` en páginas privadas.
+- Legales: tÃ©rminos, privacidad, reembolsos y reporte.
+- SEO tÃ©cnico: `robots.ts`, `sitemap.ts`, `opengraph-image`, `noindex` en pÃ¡ginas privadas.
 
-## Lo que falta para salir a producción
+## Lo que falta para salir a producciÃ³n
 
-Esto depende de configuración/cuentas (no de código):
+Esto depende de configuraciÃ³n/cuentas (no de cÃ³digo):
 
 1. Crear proyecto Supabase y ejecutar `supabase/schema.sql`.
 2. Crear bucket privado `cartas-fotos`.
@@ -36,9 +36,9 @@ Esto depende de configuración/cuentas (no de código):
 5. Desplegar en Vercel y poner `NEXT_PUBLIC_APP_URL` con el dominio real.
 6. Probar pago real en sandbox de punta a punta.
 7. Cargar credenciales dLocal Go y probar (Fase 5b).
-8. Revisar textos legales finales con criterio legal de tu país/operación.
+8. Revisar textos legales finales con criterio legal de tu paÃ­s/operaciÃ³n.
 
-## Tecnologías
+## TecnologÃ­as
 
 - [Next.js](https://nextjs.org/) (App Router) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/)
@@ -88,7 +88,7 @@ DLOCAL_ENV=sandbox
 
 # Email (Resend)
 RESEND_API_KEY=
-EMAIL_FROM=Lacrada <hola@tudominio.com>
+EMAIL_FROM=Lacrada <lacradasoporte@gmail.com>
 
 # Admin / cron
 ADMIN_SECRET=
@@ -107,7 +107,7 @@ CRON_SECRET=
 - Paddle: `POST /api/payments/paddle/webhook`
 - dLocal Go: `POST /api/payments/dlocal/webhook`
 
-Para pruebas locales necesitas un túnel HTTPS (ngrok/cloudflared) apuntando a tu app.
+Para pruebas locales necesitas un tÃºnel HTTPS (ngrok/cloudflared) apuntando a tu app.
 
 ## Notas de seguridad
 
@@ -116,9 +116,9 @@ Para pruebas locales necesitas un túnel HTTPS (ngrok/cloudflared) apuntando a t
 - La carta solo se activa desde webhook validado.
 - `/c/[slug]` no devuelve contenido sin pago confirmado y vigente.
 - Las fotos usan URLs firmadas temporales.
-- Los enlaces de edición son tokens largos; solo se guarda el hash en BD.
-- Las APIs de creación/pago/estado tienen rate limiting básico.
-- Las páginas privadas llevan `noindex`.
+- Los enlaces de ediciÃ³n son tokens largos; solo se guarda el hash en BD.
+- Las APIs de creaciÃ³n/pago/estado tienen rate limiting bÃ¡sico.
+- Las pÃ¡ginas privadas llevan `noindex`.
 
 ## Scripts
 
@@ -128,3 +128,4 @@ npm run lint
 npm run build
 npm run start
 ```
+

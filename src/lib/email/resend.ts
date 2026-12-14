@@ -1,4 +1,4 @@
-import { getAppUrl } from "@/lib/payments/config";
+﻿import { getAppUrl } from "@/lib/payments/config";
 
 type SendEmailInput = {
   to: string;
@@ -59,18 +59,18 @@ export function renderCartaReadyEmail(input: {
 }) {
   const toName = input.recipientName?.trim() || "tu persona especial";
   const sender = input.senderName?.trim();
-  const subject = `Tu página para ${toName} está lista`;
-  const preheader = "Aquí tienes el enlace para compartirla y el acceso privado para editarla.";
+  const subject = `Tu pÃ¡gina para ${toName} estÃ¡ lista`;
+  const preheader = "AquÃ­ tienes el enlace para compartirla y el acceso privado para editarla.";
   const text = [
-    `Tu página de Lacrada para ${toName} ya está lista.`,
+    `Tu pÃ¡gina de Lacrada para ${toName} ya estÃ¡ lista.`,
     "",
     `Enlace para compartir: ${input.publicUrl}`,
     ...(input.editUrl ? [`Enlace privado para editar: ${input.editUrl}`, ""] : []),
     ...(input.editUrl
-      ? ["Guarda este correo. El enlace de edición es privado."]
-      : ["Ya te enviamos antes tu enlace privado de edición. Si no lo encuentras, escríbenos a hola@lacrada.com."]),
+      ? ["Guarda este correo. El enlace de ediciÃ³n es privado."]
+      : ["Ya te enviamos antes tu enlace privado de ediciÃ³n. Si no lo encuentras, escrÃ­benos a lacradasoporte@gmail.com."]),
     "",
-    "Lacrada — Escríbelo. Séllalo. Que lo abra.",
+    "Lacrada â€” EscrÃ­belo. SÃ©llalo. Que lo abra.",
   ].join("\n");
 
   const html = `<!doctype html>
@@ -89,32 +89,32 @@ export function renderCartaReadyEmail(input: {
             <tr>
               <td style="padding:32px 28px 16px 28px;background:linear-gradient(180deg,#FFF8F9 0%,#FFFFFF 100%);">
                 <p style="margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#B3173A;font-weight:700;">Lacrada</p>
-                <h1 style="margin:14px 0 0 0;font-size:32px;line-height:1.15;color:#5A0F24;font-weight:700;">Tu página está lista</h1>
-                <p style="margin:16px 0 0 0;font-size:17px;line-height:1.7;color:#6A4F58;">La página para <strong style="color:#5A0F24;">${escapeHtml(toName)}</strong>${sender ? `, de parte de ${escapeHtml(sender)},` : ""} ya está publicada y lista para compartir.</p>
+                <h1 style="margin:14px 0 0 0;font-size:32px;line-height:1.15;color:#5A0F24;font-weight:700;">Tu pÃ¡gina estÃ¡ lista</h1>
+                <p style="margin:16px 0 0 0;font-size:17px;line-height:1.7;color:#6A4F58;">La pÃ¡gina para <strong style="color:#5A0F24;">${escapeHtml(toName)}</strong>${sender ? `, de parte de ${escapeHtml(sender)},` : ""} ya estÃ¡ publicada y lista para compartir.</p>
               </td>
             </tr>
             <tr>
               <td style="padding:8px 28px 0 28px;">
                 <p style="margin:0 0 10px 0;font-size:14px;font-weight:700;color:#5A0F24;">Enlace para compartir</p>
                 <p style="margin:0 0 18px 0;font-size:15px;line-height:1.7;word-break:break-word;"><a href="${input.publicUrl}" style="color:#B3173A;text-decoration:underline;">${escapeHtml(input.publicUrl)}</a></p>
-                <a href="${input.publicUrl}" style="display:inline-block;background:#B3173A;color:#FFFFFF;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;">Abrir mi página</a>
+                <a href="${input.publicUrl}" style="display:inline-block;background:#B3173A;color:#FFFFFF;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;">Abrir mi pÃ¡gina</a>
               </td>
             </tr>
             <tr>
               <td style="padding:28px;">
                 <div style="background:#FFF8F9;border:1px solid #F0DEE2;border-radius:16px;padding:18px;">
-                  <p style="margin:0 0 8px 0;font-size:14px;font-weight:700;color:#5A0F24;">Acceso privado de edición</p>
+                  <p style="margin:0 0 8px 0;font-size:14px;font-weight:700;color:#5A0F24;">Acceso privado de ediciÃ³n</p>
                   ${input.editUrl
-                    ? `<p style="margin:0 0 12px 0;font-size:14px;line-height:1.7;color:#6A4F58;">Guarda este enlace. Te permite volver a editar tu página desde cualquier dispositivo.</p>
+                    ? `<p style="margin:0 0 12px 0;font-size:14px;line-height:1.7;color:#6A4F58;">Guarda este enlace. Te permite volver a editar tu pÃ¡gina desde cualquier dispositivo.</p>
                   <p style="margin:0;font-size:14px;line-height:1.7;word-break:break-word;"><a href="${input.editUrl}" style="color:#5A0F24;text-decoration:underline;">${escapeHtml(input.editUrl)}</a></p>`
-                    : `<p style="margin:0;font-size:14px;line-height:1.7;color:#6A4F58;">Ya te enviamos antes tu enlace privado de edición. Si no lo encuentras, escríbenos a <a href="mailto:hola@lacrada.com" style="color:#5A0F24;text-decoration:underline;">hola@lacrada.com</a>.</p>`}
+                    : `<p style="margin:0;font-size:14px;line-height:1.7;color:#6A4F58;">Ya te enviamos antes tu enlace privado de ediciÃ³n. Si no lo encuentras, escrÃ­benos a <a href="mailto:lacradasoporte@gmail.com" style="color:#5A0F24;text-decoration:underline;">lacradasoporte@gmail.com</a>.</p>`}
                 </div>
               </td>
             </tr>
             <tr>
               <td style="padding:0 28px 30px 28px;">
-                <p style="margin:0;font-size:13px;line-height:1.7;color:#7A6168;">Si no creaste esta página, puedes ignorar este correo. Para ayuda, responde a este mensaje o escribe a hola@lacrada.com.</p>
-                <p style="margin:14px 0 0 0;font-size:13px;color:#8A6A73;">Lacrada · Escríbelo. Séllalo. Que lo abra.</p>
+                <p style="margin:0;font-size:13px;line-height:1.7;color:#7A6168;">Si no creaste esta pÃ¡gina, puedes ignorar este correo. Para ayuda, responde a este mensaje o escribe a lacradasoporte@gmail.com.</p>
+                <p style="margin:14px 0 0 0;font-size:13px;color:#8A6A73;">Lacrada Â· EscrÃ­belo. SÃ©llalo. Que lo abra.</p>
               </td>
             </tr>
           </table>
@@ -132,16 +132,16 @@ export function renderPaymentStartedEmail(input: {
   editUrl: string;
 }) {
   const toName = input.recipientName?.trim() || "tu persona especial";
-  const subject = `Tu acceso privado para editar la página de ${toName}`;
-  const preheader = "Guarda este enlace privado para volver a editar tu página.";
+  const subject = `Tu acceso privado para editar la pÃ¡gina de ${toName}`;
+  const preheader = "Guarda este enlace privado para volver a editar tu pÃ¡gina.";
   const text = [
-    `Recibimos el inicio de tu pago en Lacrada para la página de ${toName}.`,
+    `Recibimos el inicio de tu pago en Lacrada para la pÃ¡gina de ${toName}.`,
     "",
-    `Guarda este enlace privado de edición: ${input.editUrl}`,
+    `Guarda este enlace privado de ediciÃ³n: ${input.editUrl}`,
     "",
-    "Cuando el pago se confirme, tu página se publicará y también te enviaremos el enlace para compartir.",
+    "Cuando el pago se confirme, tu pÃ¡gina se publicarÃ¡ y tambiÃ©n te enviaremos el enlace para compartir.",
     "",
-    "Lacrada — Escríbelo. Séllalo. Que lo abra.",
+    "Lacrada â€” EscrÃ­belo. SÃ©llalo. Que lo abra.",
   ].join("\n");
   const html = `<!doctype html>
 <html lang="es"><head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${escapeHtml(subject)}</title></head>
@@ -152,15 +152,15 @@ export function renderPaymentStartedEmail(input: {
       <tr><td style="padding:32px 28px;background:linear-gradient(180deg,#FFF8F9 0%,#FFFFFF 100%);">
         <p style="margin:0;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#B3173A;font-weight:700;">Lacrada</p>
         <h1 style="margin:14px 0 0 0;font-size:30px;line-height:1.15;color:#5A0F24;font-weight:700;">Guarda tu enlace privado</h1>
-        <p style="margin:16px 0 0 0;font-size:17px;line-height:1.7;color:#6A4F58;">Recibimos el inicio de tu pago para la página de <strong style="color:#5A0F24;">${escapeHtml(toName)}</strong>. Si el pago se confirma, la página se publicará automáticamente.</p>
+        <p style="margin:16px 0 0 0;font-size:17px;line-height:1.7;color:#6A4F58;">Recibimos el inicio de tu pago para la pÃ¡gina de <strong style="color:#5A0F24;">${escapeHtml(toName)}</strong>. Si el pago se confirma, la pÃ¡gina se publicarÃ¡ automÃ¡ticamente.</p>
       </td></tr>
       <tr><td style="padding:0 28px 28px 28px;">
         <div style="background:#FFF8F9;border:1px solid #F0DEE2;border-radius:16px;padding:18px;">
-          <p style="margin:0 0 8px 0;font-size:14px;font-weight:700;color:#5A0F24;">Enlace privado de edición</p>
-          <p style="margin:0 0 12px 0;font-size:14px;line-height:1.7;color:#6A4F58;">Este enlace es personal. Guárdalo para volver a editar tu página.</p>
+          <p style="margin:0 0 8px 0;font-size:14px;font-weight:700;color:#5A0F24;">Enlace privado de ediciÃ³n</p>
+          <p style="margin:0 0 12px 0;font-size:14px;line-height:1.7;color:#6A4F58;">Este enlace es personal. GuÃ¡rdalo para volver a editar tu pÃ¡gina.</p>
           <p style="margin:0;font-size:14px;line-height:1.7;word-break:break-word;"><a href="${input.editUrl}" style="color:#5A0F24;text-decoration:underline;">${escapeHtml(input.editUrl)}</a></p>
         </div>
-        <p style="margin:18px 0 0 0;font-size:13px;line-height:1.7;color:#7A6168;">Cuando el pago se confirme, recibirás otro correo con el enlace para compartir.</p>
+        <p style="margin:18px 0 0 0;font-size:13px;line-height:1.7;color:#7A6168;">Cuando el pago se confirme, recibirÃ¡s otro correo con el enlace para compartir.</p>
       </td></tr>
     </table>
   </td></tr></table>
@@ -176,3 +176,4 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+

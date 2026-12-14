@@ -95,7 +95,7 @@ function Unavailable({ reason }: { reason: "pending" | "unavailable" | "config" 
         <p className="mt-4 text-base leading-7 text-[#6A4F58]">{body}</p>
         {reason === "expired" && (
           <a
-            href="mailto:hola@lacrada.com"
+            href="mailto:lacradasoporte@gmail.com"
             className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#D8B7C0] px-5 text-sm font-bold text-[#5A0F24] hover:bg-[#FFF8F9]"
           >
             Contactar soporte

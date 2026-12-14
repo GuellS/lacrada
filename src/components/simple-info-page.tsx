@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 type Props = {
   eyebrow: string;
@@ -19,12 +19,12 @@ export function SimpleInfoPage({ eyebrow, title, description }: Props) {
           </h1>
           <p className="mt-5 text-lg leading-8 text-ink-muted">{description}</p>
           <p className="mt-6 text-base leading-7 text-ink-muted">
-            Si necesitas ayuda mientras tanto, escríbenos a{" "}
+            Si necesitas ayuda mientras tanto, escrÃ­benos a{" "}
             <a
-              href="mailto:hola@lacrada.com"
+              href="mailto:lacradasoporte@gmail.com"
               className="font-semibold text-seal underline decoration-rose underline-offset-4"
             >
-              hola@lacrada.com
+              lacradasoporte@gmail.com
             </a>
             .
           </p>
@@ -39,3 +39,4 @@ export function SimpleInfoPage({ eyebrow, title, description }: Props) {
     </main>
   );
 }
+
