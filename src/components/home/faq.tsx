@@ -12,7 +12,7 @@ export function Faq() {
             {copy.faq.title}
           </h2>
           <p className="mt-5 max-w-md text-base leading-7 text-[#67414B]">
-            Si tienes otra duda, escrÃ­benos a{" "}
+            Si tienes otra duda, escríbenos a{" "}
             <a
               href="mailto:lacradasoporte@gmail.com"
               className="font-semibold text-[#891339] underline decoration-[#E7C4CC] underline-offset-4"
@@ -51,4 +51,3 @@ export function Faq() {
     </section>
   );
 }
-

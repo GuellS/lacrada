@@ -19,7 +19,7 @@ export function SimpleInfoPage({ eyebrow, title, description }: Props) {
           </h1>
           <p className="mt-5 text-lg leading-8 text-ink-muted">{description}</p>
           <p className="mt-6 text-base leading-7 text-ink-muted">
-            Si necesitas ayuda mientras tanto, escrÃ­benos a{" "}
+            Si necesitas ayuda mientras tanto, escríbenos a{" "}
             <a
               href="mailto:lacradasoporte@gmail.com"
               className="font-semibold text-seal underline decoration-rose underline-offset-4"
@@ -39,4 +39,3 @@ export function SimpleInfoPage({ eyebrow, title, description }: Props) {
     </main>
   );
 }
-

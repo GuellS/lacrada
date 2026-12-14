@@ -24,7 +24,7 @@ export function LegalPage({ eyebrow, title, intro, updatedAt, sections }: Props)
             {title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-ink-muted">{intro}</p>
-          <p className="mt-3 text-sm text-ink-muted">Ãšltima actualizaciÃ³n: {updatedAt}</p>
+          <p className="mt-3 text-sm text-ink-muted">Última actualización: {updatedAt}</p>
 
           <div className="mt-8 space-y-8">
             {sections.map((section) => (
@@ -50,7 +50,7 @@ export function LegalPage({ eyebrow, title, intro, updatedAt, sections }: Props)
 
           <div className="mt-10 border-t border-[#EADCDD] pt-6">
             <p className="text-base leading-7 text-ink-muted">
-              Si tienes una consulta, escrÃ­benos a{" "}
+              Si tienes una consulta, escríbenos a{" "}
               <a href="mailto:lacradasoporte@gmail.com" className="font-semibold text-seal underline decoration-rose underline-offset-4">
                 lacradasoporte@gmail.com
               </a>
@@ -68,4 +68,3 @@ export function LegalPage({ eyebrow, title, intro, updatedAt, sections }: Props)
     </main>
   );
 }
-

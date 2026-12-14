@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
@@ -41,8 +41,8 @@ export default function TerminosPage() {
         {
           heading: "4. Pagos",
           body: [
-            "Los pagos pueden ser procesados por Paddle, que actúa como Merchant of Record en las transacciones que gestione. En ese caso, la compra también puede estar sujeta a los términos y políticas de Paddle.",
-            "Cuando se habiliten otros métodos de pago (por ejemplo, dLocal Go), se mostrarán antes de confirmar la compra.",
+            "Los pagos en Colombia pueden ser procesados por Wompi. Los pagos internacionales pueden ser procesados por Paddle u otro proveedor habilitado. En cada caso, la compra también puede estar sujeta a los términos y políticas del proveedor de pago.",
+            "Los métodos disponibles se muestran antes de confirmar la compra y pueden variar según el país y el medio de pago.",
           ],
         },
         {
@@ -66,7 +66,7 @@ export default function TerminosPage() {
         {
           heading: "8. Limitación de responsabilidad",
           body: [
-            "Lacrada se ofrece “tal cual”. Hacemos esfuerzos razonables para mantener el servicio disponible y seguro, pero no garantizamos disponibilidad ininterrumpida.",
+            "Lacrada se ofrece \"tal cual\". Hacemos esfuerzos razonables para mantener el servicio disponible y seguro, pero no garantizamos disponibilidad ininterrumpida.",
             "En la medida permitida por la ley aplicable, nuestra responsabilidad total por reclamos relacionados con el servicio se limita al monto pagado por la página correspondiente.",
           ],
         },
