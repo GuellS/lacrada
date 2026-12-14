@@ -1,4 +1,4 @@
-﻿import { getAppUrl } from "@/lib/payments/config";
+import { getAppUrl } from "@/lib/payments/config";
 
 type SendEmailInput = {
   to: string;
@@ -8,39 +8,66 @@ type SendEmailInput = {
   replyTo?: string;
 };
 
+type BrevoSendResponse = {
+  messageId?: string;
+  messageIds?: string[];
+  code?: string;
+  message?: string;
+};
+
+function getBrevoConfig() {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim();
+  const senderName = (process.env.BREVO_SENDER_NAME || "Lacrada").trim();
+  return { apiKey, senderEmail, senderName };
+}
+
 export function emailConfigured() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  const { apiKey, senderEmail } = getBrevoConfig();
+  return Boolean(apiKey && senderEmail);
 }
 
 export async function sendEmail(input: SendEmailInput): Promise<{ ok: boolean; id?: string; error?: string }> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-  if (!apiKey || !from) {
-    return { ok: false, error: "Email no configurado (falta RESEND_API_KEY o EMAIL_FROM)." };
+  const { apiKey, senderEmail, senderName } = getBrevoConfig();
+  if (!apiKey || !senderEmail) {
+    return { ok: false, error: "Email no configurado (falta BREVO_API_KEY o BREVO_SENDER_EMAIL)." };
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [input.to],
-      subject: input.subject,
-      html: input.html,
-      text: input.text,
-      reply_to: input.replyTo,
-    }),
-  });
-
-  const data = (await res.json().catch(() => null)) as { id?: string; message?: string; name?: string } | null;
-  if (!res.ok) {
-    const msg = data?.message || `Resend error (${res.status})`;
-    return { ok: false, error: msg };
+  const to = input.to?.trim();
+  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+    return { ok: false, error: "El correo destinatario no es válido." };
   }
-  return { ok: true, id: data?.id };
+
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": apiKey,
+        "Content-Type": "application/json",
+        accept: "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: to }],
+        subject: input.subject,
+        htmlContent: input.html,
+        textContent: input.text,
+        ...(input.replyTo ? { replyTo: { email: input.replyTo } } : {}),
+      }),
+    });
+
+    const data = (await res.json().catch(() => null)) as BrevoSendResponse | null;
+    if (!res.ok) {
+      const msg = data?.message || `Brevo error (${res.status})`;
+      return { ok: false, error: msg };
+    }
+
+    const id = data?.messageId || data?.messageIds?.[0];
+    return { ok: true, id };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "No se pudo enviar el correo.";
+    return { ok: false, error: message };
+  }
 }
 
 export function buildCartaLinks(slug: string, editToken: string) {

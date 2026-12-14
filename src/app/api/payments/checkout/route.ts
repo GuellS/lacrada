@@ -10,7 +10,7 @@ import {
   wompiProvider,
 } from "@/lib/payments";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { buildCartaLinks, renderCartaReadyEmail, renderPaymentStartedEmail, sendEmail } from "@/lib/email/resend";
+import { buildCartaLinks, renderCartaReadyEmail, renderPaymentStartedEmail, sendEmail } from "@/lib/email/brevo";
 import { isTestPlanEnabled, type PriceCurrency } from "@/config/pricing";
 import type { LetterDraft } from "@/lib/letter/types";
 
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
         });
         const sent = await sendEmail({ to: email, ...emailPayload });
         await recordEvent(carta.id, sent.ok ? "email_enviado" : "email_error", {
-          provider: "resend",
+          provider: "brevo",
           to: maskEmail(email),
           messageId: sent.id,
           error: sent.error,
@@ -137,7 +137,7 @@ export async function POST(request: Request) {
         });
       } catch (e) {
         await recordEvent(carta.id, "email_error", {
-          provider: "resend",
+          provider: "brevo",
           error: e instanceof Error ? e.message : "Error desconocido",
           test: true,
         });

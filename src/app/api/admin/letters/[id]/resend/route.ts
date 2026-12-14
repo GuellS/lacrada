@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import { adminGetCarta, recordEvent, rotateEditToken } from "@/lib/letters/service";
-import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/resend";
+import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/brevo";
 import type { LetterDraft } from "@/lib/letter/types";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -28,9 +28,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       publicUrl: links.publicUrl,
       editUrl: links.editUrl,
     });
-    const sent = await sendEmail({ to: carta.email, ...email });
+    const sent = await sendEmail({ to: (carta.email ? carta.email.replace(/(^.).*(@.*$)/,'***') : ''), ...email });
     await recordEvent(id, sent.ok ? "email_reenviado" : "email_error", {
-      to: carta.email,
+      to: (carta.email ? carta.email.replace(/(^.).*(@.*$)/,'***') : ''),
       messageId: sent.id,
       error: sent.error,
     });
@@ -41,3 +41,4 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+

@@ -17,7 +17,7 @@ Implementado en cÃ³digo:
 - Webhook firmado + validaciÃ³n de monto/moneda/referencia + idempotencia. **Solo el webhook activa la carta**.
 - PÃ¡gina pÃºblica `/c/[slug]`: no expone contenido si no estÃ¡ pagada/vigente; fotos por URLs firmadas.
 - Flujo post-pago `/listo/[id]`: verifica estado real, muestra enlace, QR, WhatsApp y enlace privado de ediciÃ³n.
-- Correo transaccional por Resend (al aprobar pago) con enlace pÃºblico + enlace privado de ediciÃ³n.
+- Correo transaccional por Brevo (al aprobar pago) con enlace pÃºblico + enlace privado de ediciÃ³n.
 - RecuperaciÃ³n/ediciÃ³n por token: `/editar/[token]`.
 - Admin mÃ­nimo protegido por `ADMIN_SECRET`: buscar carta, ver pagos, reenviar correo.
 - Rate limiting bÃ¡sico en APIs sensibles.
@@ -32,7 +32,7 @@ Esto depende de configuraciÃ³n/cuentas (no de cÃ³digo):
 1. Crear proyecto Supabase y ejecutar `supabase/schema.sql`.
 2. Crear bucket privado `cartas-fotos`.
 3. Configurar Paddle Billing sandbox (producto, precios, webhook, client token, API key).
-4. Configurar Resend con dominio verificado.
+4. Configurar Brevo (API key y remitente verificado).
 5. Desplegar en Vercel y poner `NEXT_PUBLIC_APP_URL` con el dominio real.
 6. Probar pago real en sandbox de punta a punta.
 7. Cargar credenciales dLocal Go y probar (Fase 5b).
@@ -45,7 +45,7 @@ Esto depende de configuraciÃ³n/cuentas (no de cÃ³digo):
 - [Supabase](https://supabase.com/) (Postgres + Storage privado)
 - [Paddle Billing](https://www.paddle.com/billing)
 - [dLocal Go](https://dlocalgo.com/) (proveedor integrado, pendiente configurar)
-- [Resend](https://resend.com/) (correo transaccional por API)
+- [Brevo](https://www.brevo.com/) (correo transaccional por API)
 
 ## Desarrollo local
 
@@ -86,9 +86,10 @@ DLOCAL_API_KEY=
 DLOCAL_SECRET_KEY=
 DLOCAL_ENV=sandbox
 
-# Email (Resend)
-RESEND_API_KEY=
-EMAIL_FROM=Lacrada <lacradasoporte@gmail.com>
+# Email (Brevo)
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=lacradasoporte@gmail.com
+BREVO_SENDER_NAME=Lacrada
 
 # Admin / cron
 ADMIN_SECRET=
@@ -128,4 +129,5 @@ npm run lint
 npm run build
 npm run start
 ```
+
 

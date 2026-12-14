@@ -1,7 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import { recordEvent } from "@/lib/letters/service";
 import { getPlanPriceCents, type PaidPlanId } from "@/lib/payments/config";
-import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/resend";
+import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/brevo";
 import type { LetterDraft } from "@/lib/letter/types";
 import type { PriceCurrency } from "@/config/pricing";
 import type { WebhookVerification } from "./types";
@@ -153,14 +153,14 @@ export async function fulfillVerifiedPayment(
         });
         const sent = await sendEmail({ to: carta.email, ...email });
         await recordEvent(pago.carta_id, sent.ok ? "email_enviado" : "email_error", {
-          provider: "resend",
+          provider: "brevo",
           to: maskEmail(carta.email),
           messageId: sent.id,
           error: sent.error,
         });
       } catch (e) {
         await recordEvent(pago.carta_id, "email_error", {
-          provider: "resend",
+          provider: "brevo",
           error: e instanceof Error ? e.message : "Error desconocido",
         });
       }

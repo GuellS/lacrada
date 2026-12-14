@@ -52,7 +52,7 @@ export default function PrivacidadPage() {
             "Supabase: base de datos y almacenamiento.",
             "Wompi (Bancolombia): procesamiento de pagos en Colombia.",
             "Paddle u otros proveedores de pago: procesamiento de pagos internacionales cuando corresponda.",
-            "Resend: envío de correos transaccionales.",
+            "Brevo: envío de correos transaccionales.",
             "Vercel: alojamiento de la aplicación.",
           ],
         },
@@ -84,3 +84,4 @@ export default function PrivacidadPage() {
     />
   );
 }
+
