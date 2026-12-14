@@ -48,7 +48,7 @@ export async function PATCH(
 
     const body = (await request.json()) as {
       contenido?: LetterDraft;
-      plan?: "esencial" | "especial";
+      plan?: "esencial" | "especial" | "prueba";
       email?: string | null;
     };
     if (!body.contenido) {

@@ -1,4 +1,4 @@
-export type PlanId = "esencial" | "especial";
+export type PlanId = "esencial" | "especial" | "prueba";
 export type PriceCurrency = "USD" | "COP";
 
 export type Plan = {
@@ -15,6 +15,8 @@ export type Plan = {
   linkDurationLabel: string;
   highlighted?: boolean;
   ctaLabel: string;
+  /** Plan temporal interno para pruebas. No usar en producción. */
+  testOnly?: boolean;
 };
 
 export const PRICING = {
@@ -56,14 +58,41 @@ export const PRICING = {
       highlighted: true,
       ctaLabel: "Elegir Especial",
     },
+    {
+      id: "prueba",
+      name: "Prueba",
+      priceUsd: 0,
+      priceCop: 0,
+      currencyBase: "USD",
+      description: "Plan temporal para probar el flujo completo sin cobro real.",
+      features: [
+        "Activa la carta sin pago real",
+        "Prueba enlace y correo",
+        "Solo para pruebas internas",
+      ],
+      photoLimit: 5,
+      linkDurationLabel: "7 días",
+      ctaLabel: "Usar plan de prueba",
+      testOnly: true,
+    },
   ] satisfies Plan[],
 };
 
+export function isTestPlanEnabled() {
+  return process.env.NEXT_PUBLIC_ENABLE_TEST_PLAN === "true" || process.env.ENABLE_TEST_PLAN === "true";
+}
+
+export function getVisiblePlans(): Plan[] {
+  return PRICING.plans.filter((p) => !p.testOnly || isTestPlanEnabled());
+}
+
 export function formatUsd(amount: number): string {
+  if (amount === 0) return "US$0,00";
   return `US$${amount.toFixed(2).replace(".", ",")}`;
 }
 
 export function formatCop(amount: number): string {
+  if (amount === 0) return "$0";
   return `$${Math.round(amount).toLocaleString("es-CO")}`;
 }
 

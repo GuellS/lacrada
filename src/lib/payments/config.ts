@@ -1,6 +1,6 @@
-import { PRICING, toCents, type PriceCurrency } from "@/config/pricing";
+import { PRICING, toCents, type PriceCurrency, type PlanId } from "@/config/pricing";
 
-export type PaidPlanId = "esencial" | "especial";
+export type PaidPlanId = PlanId;
 
 export function getPlanById(planId: string) {
   return PRICING.plans.find((p) => p.id === planId) ?? null;
@@ -16,8 +16,8 @@ export function getPlanPriceUsdCents(planId: PaidPlanId): number {
   return getPlanPriceCents(planId, "USD");
 }
 
-export function getPaddlePriceId(planId: PaidPlanId): string {
-  const map: Record<PaidPlanId, string | undefined> = {
+export function getPaddlePriceId(planId: "esencial" | "especial"): string {
+  const map: Record<"esencial" | "especial", string | undefined> = {
     esencial: process.env.PADDLE_PRICE_ESENCIAL_ID,
     especial: process.env.PADDLE_PRICE_ESPECIAL_ID,
   };

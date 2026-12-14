@@ -2,7 +2,7 @@ export type PaymentProviderName = "paddle" | "dlocal" | "wompi";
 
 export type CheckoutInput = {
   cartaId: string;
-  planId: "esencial" | "especial";
+  planId: "esencial" | "especial" | "prueba";
   email: string;
   /** Referencia única del pago (la guardamos en `pagos.referencia`). */
   reference: string;

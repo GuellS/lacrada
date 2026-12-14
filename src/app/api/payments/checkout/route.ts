@@ -10,8 +10,8 @@ import {
   wompiProvider,
 } from "@/lib/payments";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { buildCartaLinks, renderPaymentStartedEmail, sendEmail } from "@/lib/email/resend";
-import type { PriceCurrency } from "@/config/pricing";
+import { buildCartaLinks, renderCartaReadyEmail, renderPaymentStartedEmail, sendEmail } from "@/lib/email/resend";
+import { isTestPlanEnabled, type PriceCurrency } from "@/config/pricing";
 import type { LetterDraft } from "@/lib/letter/types";
 
 function getToken(request: Request) {
@@ -59,8 +59,11 @@ export async function POST(request: Request) {
     }
 
     const plan = getPlanById(planId);
-    if (!plan || (planId !== "esencial" && planId !== "especial")) {
+    if (!plan || (planId !== "esencial" && planId !== "especial" && planId !== "prueba")) {
       return NextResponse.json({ error: "Plan inválido." }, { status: 400 });
+    }
+    if (planId === "prueba" && !isTestPlanEnabled()) {
+      return NextResponse.json({ error: "El plan de prueba no está disponible." }, { status: 403 });
     }
 
     const carta = await getCartaByIdForEdit(cartaId, token);
@@ -72,6 +75,85 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Esta carta está bloqueada." }, { status: 403 });
     }
 
+    const supabase = createServiceClient();
+    const appUrl = getAppUrl();
+    const referencia = randomUUID();
+
+    // Plan temporal de prueba: activa sin cobro real para validar flujo y correo.
+    if (planId === "prueba") {
+      const { data: pago, error: pagoError } = await supabase
+        .from("pagos")
+        .insert({
+          carta_id: carta.id,
+          referencia,
+          pasarela: "test",
+          monto: 0,
+          moneda: currency,
+          estado: "aprobado",
+          evento: { plan_id: planId, test: true },
+        })
+        .select("id, referencia")
+        .single();
+
+      if (pagoError || !pago) {
+        return NextResponse.json({ error: pagoError?.message || "No se pudo iniciar la prueba." }, { status: 500 });
+      }
+
+      const expira = new Date();
+      expira.setDate(expira.getDate() + 7);
+
+      const { data: cartaActualizada } = await supabase
+        .from("cartas")
+        .update({ plan: planId, email, estado: "pagada", expira_en: expira.toISOString() })
+        .eq("id", carta.id)
+        .select("id, slug, email, contenido")
+        .single();
+
+      await recordEvent(carta.id, "pago_aprobado", {
+        provider: "test",
+        referencia,
+        planId,
+        moneda: currency,
+        monto: 0,
+        test: true,
+      });
+
+      // Enviar correo de entrega con enlace público (y sin rotar token).
+      try {
+        const links = buildCartaLinks(cartaActualizada?.slug || carta.slug, "");
+        const draft = ((cartaActualizada?.contenido || carta.contenido) || {}) as Partial<LetterDraft>;
+        const emailPayload = renderCartaReadyEmail({
+          recipientName: draft.recipientName,
+          senderName: draft.senderName,
+          publicUrl: links.publicUrl,
+        });
+        const sent = await sendEmail({ to: email, ...emailPayload });
+        await recordEvent(carta.id, sent.ok ? "email_enviado" : "email_error", {
+          provider: "resend",
+          to: maskEmail(email),
+          messageId: sent.id,
+          error: sent.error,
+          test: true,
+        });
+      } catch (e) {
+        await recordEvent(carta.id, "email_error", {
+          provider: "resend",
+          error: e instanceof Error ? e.message : "Error desconocido",
+          test: true,
+        });
+      }
+
+      return NextResponse.json({
+        ok: true,
+        referencia,
+        checkoutUrl: `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}&test=1`,
+        transactionId: `test_${referencia}`,
+        provider: "test",
+        amount: 0,
+        currency,
+      });
+    }
+
     if (currency === "COP" && !isWompiConfigured()) {
       return NextResponse.json(
         { error: "Los pagos en pesos todavía no están configurados. Escoge pago internacional o inténtalo más tarde." },
@@ -80,10 +162,8 @@ export async function POST(request: Request) {
     }
 
     const amount = getPlanPriceCents(planId, currency); // SERVER-SIDE price
-    const referencia = randomUUID();
     const provider = currency === "COP" ? wompiProvider : getInternationalProvider();
 
-    const supabase = createServiceClient();
     // Persist pending payment before redirecting to provider.
     const { data: pago, error: pagoError } = await supabase
       .from("pagos")
@@ -108,7 +188,6 @@ export async function POST(request: Request) {
       .update({ plan: planId, email, estado: "pendiente" })
       .eq("id", carta.id);
 
-    const appUrl = getAppUrl();
     const successUrl =
       provider.name === "wompi"
         ? `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}&via=wompi`

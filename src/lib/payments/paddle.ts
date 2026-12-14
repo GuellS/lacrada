@@ -49,6 +49,9 @@ export const paddleProvider: PaymentProvider = {
   name: "paddle",
 
   async createCheckout(input: CheckoutInput): Promise<CheckoutResult> {
+    if (input.planId === "prueba") {
+      throw new Error("El plan de prueba no usa Paddle.");
+    }
     const priceId = getPaddlePriceId(input.planId);
     const apiKey = paddleApiKey();
 

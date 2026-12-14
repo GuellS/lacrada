@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { LetterDraft } from "@/lib/letter/types";
 import type { Template } from "@/config/templates";
-import { PRICING, formatPrice, getPlanAmount, type PriceCurrency } from "@/config/pricing";
+import { formatPrice, getPlanAmount, getVisiblePlans, type PlanId, type PriceCurrency } from "@/config/pricing";
 import { getServerIds, syncDraftToServer } from "@/lib/letter/server-sync";
 
 type Props = {
@@ -16,14 +16,15 @@ type Props = {
 type Step = "resumen" | "procesando" | "redirigiendo" | "error";
 
 export function ShareFunnel({ draft, template, onClose }: Props) {
-  const [planId, setPlanId] = useState<"esencial" | "especial">("especial");
+  const plans = useMemo(() => getVisiblePlans(), []);
+  const [planId, setPlanId] = useState<PlanId>("especial");
   const [currency, setCurrency] = useState<PriceCurrency>("COP");
   const [email, setEmail] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [step, setStep] = useState<Step>("resumen");
   const [error, setError] = useState<string | null>(null);
 
-  const plan = useMemo(() => PRICING.plans.find((p) => p.id === planId)!, [planId]);
+  const plan = useMemo(() => plans.find((p) => p.id === planId) ?? plans[0], [plans, planId]);
   const recipient = draft.recipientName || "tu persona especial";
 
   async function handlePay() {
@@ -133,7 +134,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {PRICING.plans.map((p) => (
+          {plans.map((p) => (
             <button
               key={p.id}
               type="button"
@@ -146,15 +147,18 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
               <div className="flex items-center justify-between gap-3">
                 <span className="font-display text-xl text-[#451328]">{p.name}</span>
                 {p.highlighted && <span className="rounded-full bg-[#C9A45C] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.08em] text-[#3D2A0A] uppercase">La más elegida</span>}
+                {p.testOnly && <span className="rounded-full bg-[#EDE7E8] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.08em] text-[#5A0F24] uppercase">Solo prueba</span>}
               </div>
-              <p className="mt-2 text-2xl font-semibold text-[#451328]">{formatPrice(getPlanAmount(p, currency), currency)}</p>
+              <p className="mt-2 text-2xl font-semibold text-[#451328]">{p.testOnly ? "$0" : formatPrice(getPlanAmount(p, currency), currency)}</p>
               <p className="mt-2 text-sm leading-6 text-[#67414B]">{p.features.join(" · ")}</p>
             </button>
           ))}
         </div>
 
         <p className="mt-5 text-sm text-[#67414B]">
-          El enlace queda activo por {plan.linkDurationLabel}. Precio total, sin cargos ocultos.
+          {plan.testOnly
+            ? "Modo prueba: activa la carta sin cobro real para verificar enlace y correo. El enlace de prueba queda activo por 7 días."
+            : `El enlace queda activo por ${plan.linkDurationLabel}. Precio total, sin cargos ocultos.`}
         </p>
 
         <div className="mt-5 space-y-4">
@@ -187,7 +191,13 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
             disabled={step === "procesando" || step === "redirigiendo"}
             className="inline-flex min-h-13 w-full items-center justify-center rounded-full bg-[#C81443] px-6 py-3.5 text-base font-bold text-white shadow-[0_10px_24px_rgba(179,23,58,0.20)] hover:bg-[#A10E35] disabled:opacity-60"
           >
-            {step === "procesando" ? "Preparando pago..." : step === "redirigiendo" ? "Redirigiendo al pago..." : `Pagar ${formatPrice(getPlanAmount(plan, currency), currency)} y publicar mi página`}
+            {step === "procesando"
+              ? "Preparando..."
+              : step === "redirigiendo"
+                ? "Redirigiendo..."
+                : plan.testOnly
+                  ? "Activar prueba gratis y publicar mi página"
+                  : `Pagar ${formatPrice(getPlanAmount(plan, currency), currency)} y publicar mi página`}
           </button>
           <button
             type="button"

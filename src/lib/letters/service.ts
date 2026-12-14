@@ -4,7 +4,7 @@ import { generateEditToken, generateSlug, hashToken, timingSafeEqualHex } from "
 import type { LetterDraft } from "@/lib/letter/types";
 
 export type CartaEstado = "borrador" | "pendiente" | "pagada" | "bloqueada";
-export type PlanId = "esencial" | "especial";
+export type PlanId = "esencial" | "especial" | "prueba";
 
 export type CartaRow = {
   id: string;

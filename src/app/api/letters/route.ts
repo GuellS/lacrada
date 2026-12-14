@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const body = (await request.json()) as {
       plantilla?: string;
       contenido?: LetterDraft;
-      plan?: "esencial" | "especial";
+      plan?: "esencial" | "especial" | "prueba";
       email?: string | null;
     };
 

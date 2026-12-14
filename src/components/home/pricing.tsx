@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { copy } from "@/content/es";
-import { formatCop, formatUsd, PRICING } from "@/config/pricing";
+import { formatCop, formatUsd, getVisiblePlans } from "@/config/pricing";
 
 export function Pricing() {
+  const plans = getVisiblePlans();
   return (
     <section id="precios" className="scroll-mt-24 py-16 md:py-24">
       <div className="section-shell">
@@ -19,7 +20,7 @@ export function Pricing() {
         </div>
 
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 lg:grid-cols-2">
-          {PRICING.plans.map((plan) => (
+          {plans.map((plan) => (
             <div
               key={plan.id}
               className={[
@@ -47,11 +48,13 @@ export function Pricing() {
                 <span className="mb-1.5 text-sm font-medium text-[#67414B]">USD</span>
               </div>
               <p className="mt-2 text-sm text-[#67414B]">
-                {copy.pricing.noHiddenFees}
+                {plan.testOnly ? "Solo para pruebas internas." : copy.pricing.noHiddenFees}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#891339]">
-                En Colombia: {formatCop(plan.priceCop)} COP
-              </p>
+              {!plan.testOnly && (
+                <p className="mt-1 text-sm font-semibold text-[#891339]">
+                  En Colombia: {formatCop(plan.priceCop)} COP
+                </p>
+              )}
 
               <ul className="mt-7 space-y-3.5">
                 {plan.features.map((feature) => (
