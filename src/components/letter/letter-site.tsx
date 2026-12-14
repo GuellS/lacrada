@@ -124,6 +124,16 @@ export function LetterSite({ draft, templateId, photos, mode = "public", demo = 
     });
   }, [mode, opened, track]);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    };
+  }, []);
+
   return (
     <ModeContext.Provider value={mode}>
       <div
@@ -1136,6 +1146,16 @@ function MusicDock({
 }) {
   const [playing, setPlaying] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    };
+  }, [audioRef]);
 
   function toggleAudio() {
     const audio = audioRef.current;
