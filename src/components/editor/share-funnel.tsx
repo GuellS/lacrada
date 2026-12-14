@@ -153,13 +153,9 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
           ))}
         </div>
 
-        <div className="mt-5 rounded-2xl bg-[#FFF9FA] p-4 ring-1 ring-[#EADCDD]">
-          <p className="text-sm font-semibold text-[#451328]">Qué incluye</p>
-          <ul className="mt-2 space-y-1.5 text-sm text-[#67414B]">
-            {plan.features.map((f) => <li key={f}>• {f}</li>)}
-          </ul>
-          <p className="mt-3 text-sm text-[#67414B]">El enlace queda activo por {plan.linkDurationLabel}. Precio total, sin cargos ocultos.</p>
-        </div>
+        <p className="mt-5 text-sm text-[#67414B]">
+          El enlace queda activo por {plan.linkDurationLabel}. Precio total, sin cargos ocultos.
+        </p>
 
         <div className="mt-5 space-y-4">
           <label className="block">
