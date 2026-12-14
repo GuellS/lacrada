@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCartaByEditToken } from "@/lib/letters/service";
 import { getTemplateById } from "@/config/templates";
@@ -8,7 +8,7 @@ import type { LetterDraft } from "@/lib/letter/types";
 type Props = { params: Promise<{ token: string }> };
 
 export const metadata: Metadata = {
-  title: "Editar tu página",
+  title: "Editar tu pÃ¡gina",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -46,8 +46,8 @@ export default async function EditarCartaPage({ params }: Props) {
       <div className="border-b border-[#F0DEE2] bg-[#FFF8F9]">
         <div className="section-shell py-3">
           <p className="text-sm text-[#6A4F58]">
-            <span className="font-semibold text-[#5A0F24]">Enlace privado de edición.</span> Los cambios que hagas se guardan en esta carta.
-            {carta.estado === "pagada" ? " Tu enlace público seguirá funcionando." : " Esta carta aún no está publicada."}
+            <span className="font-semibold text-[#5A0F24]">Enlace privado de ediciÃ³n.</span> Los cambios que hagas se guardan en esta carta.
+            {carta.estado === "pagada" ? " Tu enlace pÃºblico seguirÃ¡ funcionando." : " Esta carta aÃºn no estÃ¡ publicada."}
           </p>
         </div>
       </div>
@@ -59,3 +59,4 @@ export default async function EditarCartaPage({ params }: Props) {
     </main>
   );
 }
+
