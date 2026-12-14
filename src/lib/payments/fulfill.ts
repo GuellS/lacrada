@@ -1,8 +1,9 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import { recordEvent } from "@/lib/letters/service";
-import { getPlanPriceUsdCents } from "@/lib/payments/config";
+import { getPlanPriceCents, type PaidPlanId } from "@/lib/payments/config";
 import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/resend";
 import type { LetterDraft } from "@/lib/letter/types";
+import type { PriceCurrency } from "@/config/pricing";
 import type { WebhookVerification } from "./types";
 
 type PagoRow = {
@@ -14,7 +15,7 @@ type PagoRow = {
   monto: number;
   moneda: string;
   estado: string;
-  evento: { plan_id?: "esencial" | "especial"; [k: string]: unknown } | null;
+  evento: { plan_id?: PaidPlanId; [k: string]: unknown } | null;
 };
 
 function maskEmail(email: string) {
@@ -25,7 +26,7 @@ function maskEmail(email: string) {
 }
 
 export async function fulfillVerifiedPayment(
-  providerName: "paddle" | "dlocal",
+  providerName: "paddle" | "dlocal" | "wompi",
   verification: WebhookVerification
 ) {
   const supabase = createServiceClient();
@@ -42,6 +43,16 @@ export async function fulfillVerifiedPayment(
       .maybeSingle();
     pago = (data as PagoRow | null) ?? null;
   }
+  if (!pago && reference) {
+    const { data } = await supabase
+      .from("pagos")
+      .select("*")
+      .eq("referencia", reference)
+      .limit(1)
+      .maybeSingle();
+    pago = (data as PagoRow | null) ?? null;
+  }
+  // Compatibilidad con pagos antiguos que usaban el id de la carta como referencia.
   if (!pago && reference) {
     const { data } = await supabase
       .from("pagos")
@@ -67,8 +78,13 @@ export async function fulfillVerifiedPayment(
     return { ok: true as const, idempotent: true as const };
   }
 
-  const planId = (pago.evento?.plan_id as "esencial" | "especial" | undefined) ?? "esencial";
-  const expectedAmount = getPlanPriceUsdCents(planId);
+  const planId = (pago.evento?.plan_id as PaidPlanId | undefined) ?? "esencial";
+  const moneda = (pago.moneda || "USD").toUpperCase();
+  // El monto esperado es el que guardamos al iniciar el pago (en centavos).
+  const expectedAmount =
+    typeof pago.monto === "number" && pago.monto > 0
+      ? pago.monto
+      : getPlanPriceCents(planId, moneda === "COP" ? "COP" : ("USD" as PriceCurrency));
 
   if (verification.status === "approved") {
     if (typeof verification.amount === "number" && verification.amount !== expectedAmount) {
@@ -83,13 +99,14 @@ export async function fulfillVerifiedPayment(
       });
       return { ok: false as const, error: "Monto inválido.", status: 400 as const };
     }
-    if (verification.currency && verification.currency.toUpperCase() !== "USD") {
+    if (verification.currency && verification.currency.toUpperCase() !== moneda) {
       await supabase
         .from("pagos")
         .update({ estado: "error", evento: { ...pago.evento, verification, reason: "currency_mismatch" } })
         .eq("id", pago.id);
       await recordEvent(pago.carta_id, "pago_moneda_invalida", {
         provider: providerName,
+        expected: moneda,
         got: verification.currency,
       });
       return { ok: false as const, error: "Moneda inválida.", status: 400 as const };
@@ -119,6 +136,8 @@ export async function fulfillVerifiedPayment(
       referencia: pago.referencia,
       transactionId,
       planId,
+      moneda,
+      monto: expectedAmount,
     });
 
     // Send delivery email. Do not rotate token here: checkout already sent the private edit link,

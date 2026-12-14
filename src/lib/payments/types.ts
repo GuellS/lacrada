@@ -1,9 +1,11 @@
-export type PaymentProviderName = "paddle" | "dlocal";
+export type PaymentProviderName = "paddle" | "dlocal" | "wompi";
 
 export type CheckoutInput = {
   cartaId: string;
   planId: "esencial" | "especial";
   email: string;
+  /** Referencia única del pago (la guardamos en `pagos.referencia`). */
+  reference: string;
   country?: string;
   currency?: string;
   amountCents: number;
@@ -22,7 +24,7 @@ export type WebhookVerification = {
   ok: boolean;
   eventId?: string;
   eventType?: string;
-  reference?: string; // our carta reference
+  reference?: string; // our payment reference
   transactionId?: string;
   amount?: number;
   currency?: string;

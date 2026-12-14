@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { LetterDraft } from "@/lib/letter/types";
 import type { Template } from "@/config/templates";
-import { PRICING, formatUsd } from "@/config/pricing";
+import { PRICING, formatPrice, getPlanAmount, type PriceCurrency } from "@/config/pricing";
 import { getServerIds, syncDraftToServer } from "@/lib/letter/server-sync";
 
 type Props = {
@@ -17,6 +17,7 @@ type Step = "resumen" | "procesando" | "redirigiendo" | "error";
 
 export function ShareFunnel({ draft, template, onClose }: Props) {
   const [planId, setPlanId] = useState<"esencial" | "especial">("especial");
+  const [currency, setCurrency] = useState<PriceCurrency>("COP");
   const [email, setEmail] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [step, setStep] = useState<Step>("resumen");
@@ -51,7 +52,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${ids.editToken}`,
         },
-        body: JSON.stringify({ cartaId: ids.cartaId, planId, email }),
+        body: JSON.stringify({ cartaId: ids.cartaId, planId, email, currency }),
       });
       const data = (await res.json()) as { checkoutUrl?: string; error?: string };
       if (!res.ok || !data.checkoutUrl) {
@@ -99,6 +100,38 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
           <button type="button" onClick={onClose} className="min-h-10 rounded-full px-3 text-sm font-semibold text-[#67414B] hover:bg-[#FFF8EF]">Cerrar</button>
         </div>
 
+        <div className="mt-5">
+          <p className="text-sm font-semibold text-[#451328]">¿Desde dónde vas a pagar?</p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setCurrency("COP")}
+              className={[
+                "rounded-2xl border p-3 text-left transition-all",
+                currency === "COP" ? "border-[#C81443] bg-[#FFF9FA] ring-2 ring-[#C81443]/15" : "border-[#EADCDD] bg-white",
+              ].join(" ")}
+            >
+              <span className="block text-sm font-bold text-[#451328]">Colombia · pesos</span>
+              <span className="mt-0.5 block text-xs leading-5 text-[#67414B]">
+                Nequi, Daviplata, PSE, Bancolombia y tarjeta.
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency("USD")}
+              className={[
+                "rounded-2xl border p-3 text-left transition-all",
+                currency === "USD" ? "border-[#C81443] bg-[#FFF9FA] ring-2 ring-[#C81443]/15" : "border-[#EADCDD] bg-white",
+              ].join(" ")}
+            >
+              <span className="block text-sm font-bold text-[#451328]">Internacional · dólares</span>
+              <span className="mt-0.5 block text-xs leading-5 text-[#67414B]">
+                Tarjeta de crédito o débito en USD.
+              </span>
+            </button>
+          </div>
+        </div>
+
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {PRICING.plans.map((p) => (
             <button
@@ -114,7 +147,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
                 <span className="font-display text-xl text-[#451328]">{p.name}</span>
                 {p.highlighted && <span className="rounded-full bg-[#C9A45C] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.08em] text-[#3D2A0A] uppercase">La más elegida</span>}
               </div>
-              <p className="mt-2 text-2xl font-semibold text-[#451328]">{formatUsd(p.priceUsd)} <span className="text-sm font-medium text-[#67414B]">USD</span></p>
+              <p className="mt-2 text-2xl font-semibold text-[#451328]">{formatPrice(getPlanAmount(p, currency), currency)}</p>
               <p className="mt-2 text-sm leading-6 text-[#67414B]">{p.features.join(" · ")}</p>
             </button>
           ))}
@@ -158,7 +191,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
             disabled={step === "procesando" || step === "redirigiendo"}
             className="inline-flex min-h-13 w-full items-center justify-center rounded-full bg-[#C81443] px-6 py-3.5 text-base font-bold text-white shadow-[0_10px_24px_rgba(179,23,58,0.20)] hover:bg-[#A10E35] disabled:opacity-60"
           >
-            {step === "procesando" ? "Preparando pago..." : step === "redirigiendo" ? "Redirigiendo al pago..." : `Pagar ${formatUsd(plan.priceUsd)} y publicar mi página`}
+            {step === "procesando" ? "Preparando pago..." : step === "redirigiendo" ? "Redirigiendo al pago..." : `Pagar ${formatPrice(getPlanAmount(plan, currency), currency)} y publicar mi página`}
           </button>
           <button
             type="button"
@@ -170,7 +203,11 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
         </div>
 
         <div className="mt-5 border-t border-[#EADCDD] pt-4 text-xs leading-5 text-[#7A6168]">
-          <p>Pago procesado por Paddle (vendedor oficial / merchant of record). Los métodos disponibles dependen de tu país y se muestran en el pago seguro.</p>
+          <p>
+            {currency === "COP"
+              ? "Pago procesado por Wompi (Bancolombia). Elige Nequi, Daviplata, PSE, Bancolombia o tarjeta en el pago seguro."
+              : "Pago procesado por Paddle (vendedor oficial / merchant of record). Los métodos con tarjeta disponibles dependen de tu país y se muestran en el pago seguro."}
+          </p>
           <p className="mt-2">Paga quien crea la página. Quien la recibe la abre gratis. El enlace se activa solo cuando el pago se confirma.</p>
         </div>
       </div>

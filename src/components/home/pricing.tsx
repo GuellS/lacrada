@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/content/es";
-import { formatUsd, PRICING } from "@/config/pricing";
+import { formatCop, formatUsd, PRICING } from "@/config/pricing";
 
 export function Pricing() {
   return (
@@ -48,6 +48,9 @@ export function Pricing() {
               </div>
               <p className="mt-2 text-sm text-[#67414B]">
                 {copy.pricing.noHiddenFees}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[#891339]">
+                En Colombia: {formatCop(plan.priceCop)} COP
               </p>
 
               <ul className="mt-7 space-y-3.5">

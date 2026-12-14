@@ -1,4 +1,4 @@
-import { PRICING } from "@/config/pricing";
+import { PRICING, toCents, type PriceCurrency } from "@/config/pricing";
 
 export type PaidPlanId = "esencial" | "especial";
 
@@ -6,10 +6,14 @@ export function getPlanById(planId: string) {
   return PRICING.plans.find((p) => p.id === planId) ?? null;
 }
 
-export function getPlanPriceUsdCents(planId: PaidPlanId): number {
+export function getPlanPriceCents(planId: PaidPlanId, currency: PriceCurrency = "USD"): number {
   const plan = getPlanById(planId);
   if (!plan) throw new Error("Plan inválido.");
-  return Math.round(plan.priceUsd * 100);
+  return toCents(currency === "COP" ? plan.priceCop : plan.priceUsd);
+}
+
+export function getPlanPriceUsdCents(planId: PaidPlanId): number {
+  return getPlanPriceCents(planId, "USD");
 }
 
 export function getPaddlePriceId(planId: PaidPlanId): string {

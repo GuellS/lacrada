@@ -65,6 +65,7 @@ export const paddleProvider: PaymentProvider = {
         currency_code: "USD",
         custom_data: {
           carta_id: input.cartaId,
+          referencia: input.reference,
           plan_id: input.planId,
         },
         // Reference for idempotency/lookup
@@ -121,7 +122,12 @@ export const paddleProvider: PaymentProvider = {
     if (eventType === "transaction.payment_failed") status = "failed";
 
     const custom = (data.custom_data && typeof data.custom_data === "object" ? data.custom_data : {}) as Record<string, unknown>;
-    const reference = typeof custom.carta_id === "string" ? custom.carta_id : undefined;
+    const reference =
+      typeof custom.referencia === "string"
+        ? custom.referencia
+        : typeof custom.carta_id === "string"
+          ? custom.carta_id
+          : undefined;
 
     // Amount/currency from Paddle (minor units as string in totals)
     const details = (data.details && typeof data.details === "object" ? data.details : {}) as Record<string, unknown>;

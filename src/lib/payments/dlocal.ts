@@ -96,7 +96,7 @@ export const dlocalProvider: PaymentProvider = {
       body: JSON.stringify({
         currency: input.currency || "USD",
         amount,
-        order_id: input.cartaId,
+        order_id: input.reference || input.cartaId,
         description: `Lacrada - plan ${input.planId}`,
         success_url: input.successUrl,
         back_url: input.cancelUrl,

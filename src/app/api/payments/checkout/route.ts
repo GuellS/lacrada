@@ -2,10 +2,16 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { createServiceClient } from "@/lib/supabase/server";
 import { ensureSupabaseConfigured, getCartaByIdForEdit, recordEvent } from "@/lib/letters/service";
-import { getPlanById, getPlanPriceUsdCents, getAppUrl } from "@/lib/payments/config";
-import { getPaymentProvider } from "@/lib/payments";
+import { getPlanById, getPlanPriceCents, getAppUrl } from "@/lib/payments/config";
+import {
+  getInternationalProvider,
+  getDefaultCurrency,
+  isWompiConfigured,
+  wompiProvider,
+} from "@/lib/payments";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 import { buildCartaLinks, renderPaymentStartedEmail, sendEmail } from "@/lib/email/resend";
+import type { PriceCurrency } from "@/config/pricing";
 import type { LetterDraft } from "@/lib/letter/types";
 
 function getToken(request: Request) {
@@ -34,10 +40,16 @@ export async function POST(request: Request) {
       cartaId?: string;
       planId?: string;
       email?: string;
+      currency?: string;
     };
     const cartaId = body.cartaId;
     const planId = body.planId;
     const email = (body.email || "").trim().toLowerCase();
+    const requestedCurrency = (body.currency || "").toUpperCase();
+    const currency: PriceCurrency =
+      requestedCurrency === "COP" || requestedCurrency === "USD"
+        ? requestedCurrency
+        : getDefaultCurrency(request);
 
     if (!cartaId || !planId) {
       return NextResponse.json({ error: "Faltan datos." }, { status: 400 });
@@ -60,10 +72,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Esta carta está bloqueada." }, { status: 403 });
     }
 
-    const amount = getPlanPriceUsdCents(planId); // SERVER-SIDE price
-    const currency = "USD";
+    if (currency === "COP" && !isWompiConfigured()) {
+      return NextResponse.json(
+        { error: "Los pagos en pesos todavía no están configurados. Escoge pago internacional o inténtalo más tarde." },
+        { status: 503 }
+      );
+    }
+
+    const amount = getPlanPriceCents(planId, currency); // SERVER-SIDE price
     const referencia = randomUUID();
-    const provider = getPaymentProvider();
+    const provider = currency === "COP" ? wompiProvider : getInternationalProvider();
 
     const supabase = createServiceClient();
     // Persist pending payment before redirecting to provider.
@@ -91,13 +109,19 @@ export async function POST(request: Request) {
       .eq("id", carta.id);
 
     const appUrl = getAppUrl();
+    const successUrl =
+      provider.name === "wompi"
+        ? `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}&via=wompi`
+        : `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}`;
     const checkout = await provider.createCheckout({
       cartaId: carta.id,
       planId,
       email,
+      reference: referencia,
+      country: request.headers.get("x-vercel-ip-country") || undefined,
       currency,
       amountCents: amount,
-      successUrl: `${appUrl}/listo/${carta.id}?ref=${encodeURIComponent(referencia)}`,
+      successUrl,
       cancelUrl: `${appUrl}/crear/${carta.plantilla}?pago=cancelado`,
     });
 
