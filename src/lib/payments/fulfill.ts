@@ -1,5 +1,5 @@
-import { createServiceClient } from "@/lib/supabase/server";
-import { recordEvent } from "@/lib/letters/service";
+﻿import { createServiceClient } from "@/lib/supabase/server";
+import { recordEvent, rotateEditToken } from "@/lib/letters/service";
 import { getPlanPriceCents, type PaidPlanId } from "@/lib/payments/config";
 import { buildCartaLinks, renderCartaReadyEmail, sendEmail } from "@/lib/email/brevo";
 import type { LetterDraft } from "@/lib/letter/types";
@@ -97,7 +97,7 @@ export async function fulfillVerifiedPayment(
         expectedAmount,
         got: verification.amount,
       });
-      return { ok: false as const, error: "Monto inválido.", status: 400 as const };
+      return { ok: false as const, error: "Monto invÃ¡lido.", status: 400 as const };
     }
     if (verification.currency && verification.currency.toUpperCase() !== moneda) {
       await supabase
@@ -109,7 +109,7 @@ export async function fulfillVerifiedPayment(
         expected: moneda,
         got: verification.currency,
       });
-      return { ok: false as const, error: "Moneda inválida.", status: 400 as const };
+      return { ok: false as const, error: "Moneda invÃ¡lida.", status: 400 as const };
     }
 
     await supabase
@@ -140,16 +140,23 @@ export async function fulfillVerifiedPayment(
       monto: expectedAmount,
     });
 
-    // Send delivery email. Do not rotate token here: checkout already sent the private edit link,
-    // and rotating would invalidate the token stored on the buyer's device.
+    // Send delivery email to the buyer with a fresh private edit link.
     if (carta?.email) {
       try {
-        const links = buildCartaLinks(carta.slug, "");
+        const editToken = await rotateEditToken(pago.carta_id);
+        const links = buildCartaLinks(carta.slug, editToken);
         const draft = (carta.contenido || {}) as Partial<LetterDraft>;
         const email = renderCartaReadyEmail({
           recipientName: draft.recipientName,
           senderName: draft.senderName,
           publicUrl: links.publicUrl,
+          editUrl: links.editUrl,
+          planId,
+          amountCents: expectedAmount,
+          currency: moneda,
+          paidAt: new Date().toISOString(),
+          reference: pago.referencia,
+          buyerEmail: carta.email,
         });
         const sent = await sendEmail({ to: carta.email, ...email });
         await recordEvent(pago.carta_id, sent.ok ? "email_enviado" : "email_error", {
@@ -187,3 +194,4 @@ export async function fulfillVerifiedPayment(
     .eq("id", pago.id);
   return { ok: true as const, pending: true as const };
 }
+

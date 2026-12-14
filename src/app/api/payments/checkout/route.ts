@@ -118,14 +118,21 @@ export async function POST(request: Request) {
         test: true,
       });
 
-      // Enviar correo de entrega con enlace público (y sin rotar token).
+      // Enviar correo de entrega con enlace público y enlace privado de edición.
       try {
-        const links = buildCartaLinks(cartaActualizada?.slug || carta.slug, "");
+        const links = buildCartaLinks(cartaActualizada?.slug || carta.slug, token);
         const draft = ((cartaActualizada?.contenido || carta.contenido) || {}) as Partial<LetterDraft>;
         const emailPayload = renderCartaReadyEmail({
           recipientName: draft.recipientName,
           senderName: draft.senderName,
           publicUrl: links.publicUrl,
+          editUrl: links.editUrl,
+          planId,
+          amountCents: 0,
+          currency,
+          paidAt: new Date().toISOString(),
+          reference: referencia,
+          buyerEmail: email,
         });
         const sent = await sendEmail({ to: email, ...emailPayload });
         await recordEvent(carta.id, sent.ok ? "email_enviado" : "email_error", {
