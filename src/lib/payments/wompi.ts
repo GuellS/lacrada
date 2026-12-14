@@ -12,20 +12,41 @@ function isProduction() {
 }
 
 function wompiPublicKey() {
-  const key = process.env.WOMPI_PUBLIC_KEY;
+  const key = process.env.WOMPI_PUBLIC_KEY?.trim();
   if (!key) throw new Error("Falta WOMPI_PUBLIC_KEY.");
+  const sandbox = !isProduction();
+  if (sandbox && key.startsWith("pub_prod_")) {
+    throw new Error("Wompi está en sandbox pero WOMPI_PUBLIC_KEY es de producción. Usa una llave pub_test_.");
+  }
+  if (!sandbox && key.startsWith("pub_test_")) {
+    throw new Error("Wompi está en producción pero WOMPI_PUBLIC_KEY es de pruebas. Usa una llave pub_prod_.");
+  }
   return key;
 }
 
 function wompiIntegritySecret() {
-  const secret = process.env.WOMPI_INTEGRITY_SECRET;
+  const secret = process.env.WOMPI_INTEGRITY_SECRET?.trim();
   if (!secret) throw new Error("Falta WOMPI_INTEGRITY_SECRET.");
+  const sandbox = !isProduction();
+  if (sandbox && secret.startsWith("prod_integrity_")) {
+    throw new Error("WOMPI_INTEGRITY_SECRET es de producción pero WOMPI_ENV está en sandbox.");
+  }
+  if (!sandbox && secret.startsWith("test_integrity_")) {
+    throw new Error("WOMPI_INTEGRITY_SECRET es de pruebas pero WOMPI_ENV está en producción.");
+  }
   return secret;
 }
 
 function wompiEventsSecret() {
-  const secret = process.env.WOMPI_EVENTS_SECRET;
+  const secret = process.env.WOMPI_EVENTS_SECRET?.trim();
   if (!secret) throw new Error("Falta WOMPI_EVENTS_SECRET.");
+  const sandbox = !isProduction();
+  if (sandbox && secret.startsWith("prod_events_")) {
+    throw new Error("WOMPI_EVENTS_SECRET es de producción pero WOMPI_ENV está en sandbox.");
+  }
+  if (!sandbox && secret.startsWith("test_events_")) {
+    throw new Error("WOMPI_EVENTS_SECRET es de pruebas pero WOMPI_ENV está en producción.");
+  }
   return secret;
 }
 
@@ -85,29 +106,50 @@ export const wompiProvider: PaymentProvider = {
   name: "wompi",
 
   async createCheckout(input: CheckoutInput): Promise<CheckoutResult> {
-    const amount = Math.round(input.amountCents);
+    const amount = Math.round(Number(input.amountCents));
     if (!Number.isFinite(amount) || amount <= 0) {
       throw new Error("Monto inválido para Wompi.");
     }
 
-    const reference = input.reference || input.cartaId;
-    const integrity = buildIntegritySignature(reference, amount, "COP");
+    const reference = String(input.reference || "").trim();
+    if (!reference) throw new Error("Falta la referencia del pago para Wompi.");
 
-    const params = new URLSearchParams({
-      "public-key": wompiPublicKey(),
-      currency: "COP",
-      "amount-in-cents": String(amount),
-      reference,
-      "signature:integrity": integrity,
-    });
+    const publicKey = wompiPublicKey().trim();
+    const currency = "COP";
+    const integrity = buildIntegritySignature(reference, amount, currency);
 
-    if (input.successUrl) params.set("redirect-url", input.successUrl);
-    if (input.email) params.set("customer-data:email", input.email);
+    // No usar URLSearchParams para claves con ":" (signature:integrity, customer-data:email)
+    // porque las codifica como %3A y Wompi puede no reconocerlas.
+    const params: string[] = [
+      `public-key=${encodeURIComponent(publicKey)}`,
+      `currency=${encodeURIComponent(currency)}`,
+      `amount-in-cents=${encodeURIComponent(String(amount))}`,
+      `reference=${encodeURIComponent(reference)}`,
+      `signature:integrity=${encodeURIComponent(integrity)}`,
+    ];
+
+    if (input.successUrl) params.push(`redirect-url=${encodeURIComponent(input.successUrl)}`);
+    if (input.email) params.push(`customer-data:email=${encodeURIComponent(input.email.trim())}`);
+
+    const checkoutUrl = `https://checkout.wompi.co/p/?${params.join("&")}`;
+
+    // Guardia: evitar enviar valores vacíos/undefined al checkout.
+    for (const [k, v] of [
+      ["public-key", publicKey],
+      ["reference", reference],
+      ["currency", currency],
+      ["amount-in-cents", String(amount)],
+      ["signature:integrity", integrity],
+    ] as const) {
+      if (!v || v === "undefined" || v === "null") {
+        throw new Error(`Configuración de Wompi incompleta: ${k}.`);
+      }
+    }
 
     return {
       provider: "wompi",
       checkoutId: reference,
-      checkoutUrl: `https://checkout.wompi.co/p/?${params.toString()}`,
+      checkoutUrl,
     };
   },
 

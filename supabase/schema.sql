@@ -48,7 +48,7 @@ create table if not exists public.pagos (
   pasarela text not null,
   transaccion_id text,
   monto integer not null,
-  moneda text not null default 'USD',
+  moneda text not null default 'COP',
   pais text,
   estado pago_estado not null default 'pendiente',
   evento jsonb,
@@ -70,8 +70,8 @@ create table if not exists public.eventos (
 create index if not exists eventos_nombre_fecha_idx on public.eventos (nombre, fecha);
 create index if not exists eventos_carta_id_idx on public.eventos (carta_id);
 
--- updated_at automático
-create or replace function public.set_updated_at()
+-- updated_at automático (funciones separadas porque los nombres de columna difieren)
+create or replace function public.set_cartas_actualizada_en()
 returns trigger as $$
 begin
   new.actualizada_en = now();
@@ -79,15 +79,23 @@ begin
 end;
 $$ language plpgsql;
 
+create or replace function public.set_pagos_actualizado_en()
+returns trigger as $$
+begin
+  new.actualizado_en = now();
+  return new;
+end;
+$$ language plpgsql;
+
 drop trigger if exists cartas_set_updated_at on public.cartas;
 create trigger cartas_set_updated_at
 before update on public.cartas
-for each row execute function public.set_updated_at();
+for each row execute function public.set_cartas_actualizada_en();
 
 drop trigger if exists pagos_set_updated_at on public.pagos;
 create trigger pagos_set_updated_at
 before update on public.pagos
-for each row execute function public.set_updated_at();
+for each row execute function public.set_pagos_actualizado_en();
 
 -- RLS: activado. Sin políticas para anon/authenticated = acceso denegado por defecto.
 -- La app usa la service_role key solo en el servidor.
