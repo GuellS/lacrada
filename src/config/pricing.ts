@@ -79,8 +79,7 @@ export const PRICING = {
 };
 
 export function isTestPlanEnabled() {
-  // TEMPORAL: plan de prueba activo para validar flujo. Quitar cuando el usuario lo indique.
-  return true;
+  return false;
 }
 
 export function getVisiblePlans(): Plan[] {
