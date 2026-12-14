@@ -4,8 +4,6 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { ensureSupabaseConfigured, getCartaByIdForEdit, recordEvent } from "@/lib/letters/service";
 import { getPlanById, getPlanPriceCents, getAppUrl } from "@/lib/payments/config";
 import {
-  getInternationalProvider,
-  getDefaultCurrency,
   isWompiConfigured,
   wompiProvider,
 } from "@/lib/payments";
@@ -45,11 +43,8 @@ export async function POST(request: Request) {
     const cartaId = body.cartaId;
     const planId = body.planId;
     const email = (body.email || "").trim().toLowerCase();
-    const requestedCurrency = (body.currency || "").toUpperCase();
-    const currency: PriceCurrency =
-      requestedCurrency === "COP" || requestedCurrency === "USD"
-        ? requestedCurrency
-        : getDefaultCurrency(request);
+    // Pagos solo en COP (Wompi).
+    const currency: PriceCurrency = "COP";
 
     if (!cartaId || !planId) {
       return NextResponse.json({ error: "Faltan datos." }, { status: 400 });
@@ -171,15 +166,15 @@ export async function POST(request: Request) {
       });
     }
 
-    if (currency === "COP" && !isWompiConfigured()) {
+    if (!isWompiConfigured()) {
       return NextResponse.json(
-        { error: "Los pagos en pesos todavía no están configurados. Escoge pago internacional o inténtalo más tarde." },
+        { error: "Los pagos todavía no están configurados. Intenta más tarde." },
         { status: 503 }
       );
     }
 
     const amount = getPlanPriceCents(planId, currency); // SERVER-SIDE price
-    const provider = currency === "COP" ? wompiProvider : getInternationalProvider();
+    const provider = wompiProvider;
 
     // Persist pending payment before redirecting to provider.
     const { data: pago, error: pagoError } = await supabase

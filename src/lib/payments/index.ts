@@ -44,12 +44,10 @@ export function getRequestCountry(request: Request): string | null {
   );
 }
 
-export function getDefaultCurrency(request: Request): PriceCurrency {
+export function getDefaultCurrency(): PriceCurrency {
   const override = (process.env.DEFAULT_CURRENCY || "").toUpperCase();
   if (override === "COP" || override === "USD") return override;
-  const country = getRequestCountry(request);
-  if (country && country.toUpperCase() === "CO") return "COP";
-  return "USD";
+  return "COP";
 }
 
 export function getPaymentProvider(): PaymentProvider {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/content/es";
-import { formatCop, formatUsd, getVisiblePlans } from "@/config/pricing";
+import { formatCop, getVisiblePlans } from "@/config/pricing";
 
 export function Pricing() {
   const plans = getVisiblePlans();
@@ -43,18 +43,13 @@ export function Pricing() {
 
               <div className="mt-6 flex items-end gap-2">
                 <span className="font-display text-5xl tracking-[-0.03em] text-[#451328]">
-                  {formatUsd(plan.priceUsd)}
+                  {formatCop(plan.priceCop)}
                 </span>
-                <span className="mb-1.5 text-sm font-medium text-[#67414B]">USD</span>
+                <span className="mb-1.5 text-sm font-medium text-[#67414B]">COP</span>
               </div>
               <p className="mt-2 text-sm text-[#67414B]">
                 {plan.testOnly ? "Solo para pruebas internas." : copy.pricing.noHiddenFees}
               </p>
-              {!plan.testOnly && (
-                <p className="mt-1 text-sm font-semibold text-[#891339]">
-                  En Colombia: {formatCop(plan.priceCop)} COP
-                </p>
-              )}
 
               <ul className="mt-7 space-y-3.5">
                 {plan.features.map((feature) => (

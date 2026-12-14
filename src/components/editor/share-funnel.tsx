@@ -24,7 +24,7 @@ type CartaStatus = {
 export function ShareFunnel({ draft, template, onClose }: Props) {
   const plans = useMemo(() => getVisiblePlans(), []);
   const [planId, setPlanId] = useState<PlanId>("especial");
-  const [currency, setCurrency] = useState<PriceCurrency>("COP");
+  const currency: PriceCurrency = "COP";
   const [email, setEmail] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [step, setStep] = useState<Step>("resumen");
@@ -196,18 +196,8 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
           </div>
         ) : (
           <>
-            <div className="mt-5">
-              <p className="text-sm font-semibold text-[#451328]">¿Desde dónde vas a pagar?</p>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                <button type="button" onClick={() => setCurrency("COP")} className={["rounded-2xl border p-3 text-left transition-all", currency === "COP" ? "border-[#C81443] bg-[#FFF9FA] ring-2 ring-[#C81443]/15" : "border-[#EADCDD] bg-white"].join(" ")}>
-                  <span className="block text-sm font-bold text-[#451328]">Colombia · pesos</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-[#67414B]">Nequi, Daviplata, PSE, Bancolombia y tarjeta.</span>
-                </button>
-                <button type="button" onClick={() => setCurrency("USD")} className={["rounded-2xl border p-3 text-left transition-all", currency === "USD" ? "border-[#C81443] bg-[#FFF9FA] ring-2 ring-[#C81443]/15" : "border-[#EADCDD] bg-white"].join(" ")}>
-                  <span className="block text-sm font-bold text-[#451328]">Internacional · dólares</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-[#67414B]">Tarjeta de crédito o débito en USD.</span>
-                </button>
-              </div>
+            <div className="mt-5 rounded-2xl border border-[#ECD6C8] bg-[#FFF9F3] px-4 py-3 text-sm leading-6 text-[#67414B]">
+              <span className="font-semibold text-[#451328]">Pago en Colombia (COP):</span> Nequi, Daviplata, PSE, Bancolombia o tarjeta.
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -262,7 +252,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
             </div>
 
             <div className="mt-5 border-t border-[#EADCDD] pt-4 text-xs leading-5 text-[#7A6168]">
-              <p>{currency === "COP" ? "Pago procesado por Wompi (Bancolombia). Elige Nequi, Daviplata, PSE, Bancolombia o tarjeta en el pago seguro." : "Pago procesado por Paddle (vendedor oficial / merchant of record). Los métodos con tarjeta disponibles dependen de tu país y se muestran en el pago seguro."}</p>
+              <p>Pago procesado por Wompi (Bancolombia). Elige Nequi, Daviplata, PSE, Bancolombia o tarjeta en el pago seguro.</p>
               <p className="mt-2">Paga quien crea la página. Quien la recibe la abre gratis. El enlace se activa solo cuando el pago se confirma.</p>
             </div>
           </>
