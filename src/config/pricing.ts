@@ -25,8 +25,8 @@ export const PRICING = {
     {
       id: "esencial",
       name: "Esencial",
-      priceUsd: 4.99,
-      priceCop: 17440,
+      priceUsd: 4.70,
+      priceCop: 16483,
       currencyBase: "USD",
       description: "Lo esencial para decir lo que sientes, con un detalle hermoso.",
       features: [
@@ -42,8 +42,8 @@ export const PRICING = {
     {
       id: "especial",
       name: "Especial",
-      priceUsd: 7.99,
-      priceCop: 23740,
+      priceUsd: 6.99,
+      priceCop: 24514,
       currencyBase: "USD",
       description: "Para cuando quieres que la carta se sienta inolvidable.",
       features: [
