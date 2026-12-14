@@ -75,6 +75,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Esta carta está bloqueada." }, { status: 403 });
     }
 
+    const draftPhotos = Array.isArray((carta.contenido as { photos?: unknown[] } | null)?.photos)
+      ? ((carta.contenido as { photos?: unknown[] }).photos as unknown[])
+      : [];
+    if (draftPhotos.length > plan.photoLimit) {
+      return NextResponse.json(
+        { error: `Tu carta tiene ${draftPhotos.length} fotos y el plan ${plan.name} permite máximo ${plan.photoLimit}. Quita fotos o elige el plan Especial.` },
+        { status: 400 }
+      );
+    }
+
     const supabase = createServiceClient();
     const appUrl = getAppUrl();
     const referencia = randomUUID();

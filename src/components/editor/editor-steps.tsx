@@ -129,7 +129,7 @@ export function StepFotos({
           >
             Elegir fotos
           </button>
-          <span className="text-sm text-ink-muted">{draft.photos.length}/15 fotos</span>
+          <span className="text-sm text-ink-muted">{draft.photos.length} fotos (Esencial: hasta 5 · Especial: hasta 15)</span>
         </div>
         <input
           ref={inputRef}

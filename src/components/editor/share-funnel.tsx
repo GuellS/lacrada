@@ -34,6 +34,8 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
 
   const plan = useMemo(() => plans.find((p) => p.id === planId) ?? plans[0], [plans, planId]);
   const recipient = draft.recipientName || "tu persona especial";
+  const photoCount = Array.isArray(draft.photos) ? draft.photos.length : 0;
+  const tooManyPhotos = photoCount > plan.photoLimit;
 
   useEffect(() => {
     let active = true;
@@ -80,6 +82,10 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
 
   async function handlePay() {
     setError(null);
+    if (tooManyPhotos) {
+      setError(`Tu carta tiene ${photoCount} fotos y el plan ${plan.name} permite máximo ${plan.photoLimit}. Quita fotos o elige el plan Especial.`);
+      return;
+    }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("Ingresa un correo válido para enviarte el enlace.");
       return;
@@ -218,6 +224,12 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
               ))}
             </div>
 
+            {tooManyPhotos && (
+              <p className="mt-4 rounded-xl bg-[#FFF1F3] px-4 py-3 text-sm text-[#B42318]">
+                Tu carta tiene {photoCount} fotos y el plan {plan.name} permite máximo {plan.photoLimit}. Quita fotos o elige el plan Especial.
+              </p>
+            )}
+
             <p className="mt-5 text-sm text-[#67414B]">
               {plan.testOnly
                 ? "Modo prueba: activa la carta sin cobro real para verificar enlace y correo. El enlace de prueba queda activo por 7 días."
@@ -241,7 +253,7 @@ export function ShareFunnel({ draft, template, onClose }: Props) {
             {error && <p className="mt-4 rounded-xl bg-[#FFF1F3] px-4 py-3 text-sm text-[#B42318]">{error}</p>}
 
             <div className="mt-5 space-y-3">
-              <button type="button" onClick={handlePay} disabled={step === "procesando" || step === "redirigiendo"} className="inline-flex min-h-13 w-full items-center justify-center rounded-full bg-[#C81443] px-6 py-3.5 text-base font-bold text-white shadow-[0_10px_24px_rgba(179,23,58,0.20)] hover:bg-[#A10E35] disabled:opacity-60">
+              <button type="button" onClick={handlePay} disabled={tooManyPhotos || step === "procesando" || step === "redirigiendo"} className="inline-flex min-h-13 w-full items-center justify-center rounded-full bg-[#C81443] px-6 py-3.5 text-base font-bold text-white shadow-[0_10px_24px_rgba(179,23,58,0.20)] hover:bg-[#A10E35] disabled:opacity-60">
                 {step === "procesando" ? "Preparando..." : step === "redirigiendo" ? "Redirigiendo..." : plan.testOnly ? "Activar prueba gratis y publicar mi página" : `Pagar ${formatPrice(getPlanAmount(plan, currency), currency)} y publicar mi página`}
               </button>
               <button type="button" onClick={onClose} className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-[#D8B7C0] px-6 py-3 text-base font-bold text-[#451328] hover:bg-[#FFF9FA]">
