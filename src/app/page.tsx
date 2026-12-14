@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroScrollIntro } from "@/components/home/hero-scroll-intro";
+import { HeroMobile } from "@/components/home/hero-mobile";
 import { TemplateGallery } from "@/components/home/template-gallery";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Pricing } from "@/components/home/pricing";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <main className="flex-1">
       <HeroScrollIntro />
+      <HeroMobile />
 
       <section id="crear" className="scroll-mt-24 border-y border-[#EADCDD] bg-[#FFFDF9] py-14 md:py-20">
         <div className="section-shell text-center">

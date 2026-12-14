@@ -40,6 +40,7 @@ type Props = {
   templateId: string;
   photos: SitePhoto[];
   mode?: Mode;
+  demo?: boolean;
 };
 
 const MONTHS = [
@@ -66,7 +67,7 @@ function formatDate(value: string) {
 
 const ModeContext = createContext<Mode>("public");
 
-export function LetterSite({ draft, templateId, photos, mode = "public" }: Props) {
+export function LetterSite({ draft, templateId, photos, mode = "public", demo = false }: Props) {
   const palette = getPalette(draft.style?.theme);
   const font = FONT_OPTIONS.find((f) => f.id === draft.style?.font) ?? FONT_OPTIONS[0];
   const tContent = getTemplateContent((templateId as TemplateId) || draft.templateId);
@@ -136,6 +137,20 @@ export function LetterSite({ draft, templateId, photos, mode = "public" }: Props
             : "fixed inset-0 z-[60] overflow-y-auto bg-[#FFF8FA]",
         ].join(" ")}
       >
+        {demo && (
+          <div className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-b border-[#EADCDD] bg-[#FFFDF9]/95 px-3 py-2 text-[11px] font-semibold text-[#5A0F24] backdrop-blur sm:text-xs">
+            <span className="rounded-full bg-[#B3173A] px-2 py-0.5 text-[0.6rem] font-extrabold tracking-[0.08em] text-white uppercase">
+              Ejemplo
+            </span>
+            <span className="text-[#8A6A73]">Así se ve una carta terminada</span>
+            <Link
+              href={`/crear/${templateId}`}
+              className="ml-1 rounded-full border border-[#D8B7C0] bg-white px-2.5 py-1 text-[11px] font-bold text-[#451328] hover:bg-[#F7E5E6]"
+            >
+              Crear la mía
+            </Link>
+          </div>
+        )}
         <div className="relative" style={{ background: palette.gradient }}>
           <Ambient palette={palette} />
           <Particles style={experience.particles} palette={palette} />

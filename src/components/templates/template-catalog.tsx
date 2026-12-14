@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Template } from "@/config/templates";
+import { DEMO_FEATURES, DEMO_PHOTOS } from "@/config/demo-content";
 import { copy } from "@/content/es";
 
 type Props = {
@@ -52,7 +53,7 @@ function EnvelopeThumb({ template }: { template: Template }) {
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-4 text-center">
-        <p className="font-hand text-lg" style={{ color: ink, opacity: 0.9 }}>
+        <p className="truncate px-3 font-hand text-sm leading-tight sm:text-base" style={{ color: ink, opacity: 0.9 }} title={template.sample.to}>
           <span style={{ opacity: 0.7 }}>Para: </span>{template.sample.to}
         </p>
       </div>
@@ -143,28 +144,80 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
               </button>
             </div>
 
-            <div className="mt-5 rounded-[1.5rem] p-6 sm:p-8" style={{ backgroundColor: openTemplate.paperColor }}>
-              <div className="mx-auto max-w-md rounded-[6px] border border-[#ECDDD8] bg-[#FFFDF9] px-6 py-7 shadow-[0_10px_24px_rgba(69,19,40,0.10)]">
-                <p className="font-hand text-2xl text-[#891339]">Para: {openTemplate.sample.to}</p>
-                <p className="mt-4 font-display text-3xl leading-tight text-[#451328]">{openTemplate.sample.title}</p>
-                <p className="mt-4 text-base leading-8 text-[#3A252C]">{openTemplate.sample.message}</p>
-                <p className="mt-6 font-hand text-xl text-[#67414B]">{openTemplate.sample.from}</p>
+            <div className="mt-5 overflow-hidden rounded-[1.6rem] border border-[#ECDADF]">
+              <div
+                className="relative px-5 pb-5 pt-4"
+                style={{ background: `linear-gradient(180deg, ${openTemplate.paperColor} 0%, #FFFDF9 72%)` }}
+              >
+                <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#8A6A73]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 shadow-sm">
+                    <span aria-hidden="true">♫</span> Piano suave
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Se abre como un sobre sellado</span>
+                </div>
+
+                <div className="mt-4 grid items-center gap-4 sm:grid-cols-[190px_1fr]">
+                  <div className="mx-auto w-full max-w-[170px] rounded-[1rem] bg-white/60 p-2.5 sm:max-w-[200px] sm:p-3">
+                    <EnvelopeThumb template={openTemplate} />
+                  </div>
+                  <div className="rounded-[1rem] border border-[#F0E2DD] bg-white/90 p-4 shadow-sm">
+                    <p className="font-hand text-xl text-[#891339]">Para: {openTemplate.sample.to}</p>
+                    <p className="mt-2 font-display text-2xl leading-tight text-[#451328]">{openTemplate.sample.title}</p>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-[#3A252C]">{openTemplate.sample.message}</p>
+                    <p className="mt-3 font-hand text-lg text-[#67414B]">{openTemplate.sample.from}</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-end justify-center gap-2.5">
+                  {DEMO_PHOTOS.slice(0, 3).map((photo, i) => (
+                    <figure
+                      key={photo.id}
+                      className="w-1/3 max-w-[108px] rounded-[0.5rem] border-[3px] border-white bg-white shadow-[0_8px_18px_rgba(69,19,40,0.16)]"
+                      style={{ transform: `rotate(${i === 1 ? 1.5 : -2}deg)` }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        loading="eager"
+                        className="h-16 w-full rounded-[0.3rem] object-cover sm:h-24"
+                      />
+                    </figure>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                  {DEMO_FEATURES.map((feature) => (
+                    <span
+                      key={feature}
+                      className="rounded-full border border-[#E6CFC8] bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-[#67414B]"
+                    >
+                      {feature}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={`/crear/${openTemplate.id}`}
-                className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#C81443] px-6 py-3 text-base font-bold text-white hover:bg-[#A10E35]"
-              >
-                Usar esta plantilla
-              </Link>
-              <Link
-                href={`/demo/${openTemplate.id}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] px-6 py-3 text-base font-bold text-[#451328] hover:bg-[#F7E5E6]"
-              >
-                Ver demo completa
-              </Link>
+            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 mt-5 border-t border-[#EFE0DB] bg-[#FFFDF9]/95 px-5 py-3 backdrop-blur sm:static sm:mx-0 sm:mb-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href={`/crear/${openTemplate.id}`}
+                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#C81443] px-6 py-3 text-base font-bold text-white hover:bg-[#A10E35]"
+                >
+                  Usar esta plantilla
+                </Link>
+                <Link
+                  href={`/demo/${openTemplate.id}`}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] bg-white px-6 py-3 text-base font-bold text-[#451328] hover:bg-[#F7E5E6]"
+                >
+                  Abrir la demo completa
+                </Link>
+              </div>
+              <p className="mt-2 text-center text-[11px] leading-4 text-[#8A6A73] sm:mt-3 sm:text-xs">
+                La demo se abre con el sobre sellado: fotos, música, contador y mensaje secreto incluidos.
+              </p>
             </div>
           </div>
         </div>

@@ -49,6 +49,8 @@ export function HeroScrollIntro() {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+    // La versión de escritorio no se inicializa en celular: ahí manda HeroMobile.
+    if (window.matchMedia("(max-width: 639px)").matches) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobile = window.matchMedia("(max-width: 767px)").matches;
@@ -219,7 +221,7 @@ export function HeroScrollIntro() {
   }, []);
 
   return (
-    <section ref={rootRef} className="relative min-h-[420svh] bg-[#FFF7F0] md:min-h-[520svh]">
+    <section ref={rootRef} className="relative min-h-[420svh] bg-[#FFF7F0] max-sm:hidden md:min-h-[520svh]">
       <div data-anim="stage" className="min-h-[420svh] md:min-h-[520svh]">
         <div data-anim="pin" className="relative min-h-[100svh] overflow-hidden">
           <LetterSpace rootRef={rootRef} />

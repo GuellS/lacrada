@@ -69,6 +69,7 @@ export function LetterSpace({ rootRef }: { rootRef: RefObject<HTMLDivElement | n
     const root = rootRef.current;
     const layer = layerRef.current;
     if (!root || !layer) return;
+    if (root.offsetParent === null) return; // oculto (p. ej. versión móvil): no animar
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = Array.from(layer.querySelectorAll<HTMLElement>("[data-item]"));
