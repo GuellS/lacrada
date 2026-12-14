@@ -68,7 +68,7 @@ export async function POST(request: Request) {
 
     const carta = await getCartaByIdForEdit(cartaId, token);
     if (!carta) return NextResponse.json({ error: "No autorizado." }, { status: 401 });
-    if (carta.estado === "pagada") {
+    if (carta.estado === "pagada" && planId !== "prueba") {
       return NextResponse.json({ error: "Esta carta ya está pagada." }, { status: 409 });
     }
     if (carta.estado === "bloqueada") {
