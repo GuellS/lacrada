@@ -79,7 +79,8 @@ export const PRICING = {
 };
 
 export function isTestPlanEnabled() {
-  return process.env.NEXT_PUBLIC_ENABLE_TEST_PLAN === "true" || process.env.ENABLE_TEST_PLAN === "true";
+  // TEMPORAL: plan de prueba activo para validar flujo. Quitar cuando el usuario lo indique.
+  return true;
 }
 
 export function getVisiblePlans(): Plan[] {
