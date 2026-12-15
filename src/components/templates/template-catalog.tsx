@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Template } from "@/config/templates";
+import { TEMPLATE_CATEGORIES, type TemplateCategory } from "@/config/templates";
 import { DEMO_FEATURES, DEMO_PHOTOS } from "@/config/demo-content";
 import { copy } from "@/content/es";
 
@@ -12,10 +13,30 @@ type Props = {
 };
 
 const notes: Record<string, string> = {
-  "pedida-noviazgo": "Incluye botones de respuesta: “Sí” y “Claro que sí”.",
+  "pedida-noviazgo": "Incluye botones de respuesta: \"Sí\" y \"Claro que sí\".",
   "san-valentin": "También funciona para Amor y Amistad.",
   "a-distancia": "Ideal para cerrar la distancia con palabras.",
+  "siempre-en-mi-corazon": "Un espacio respetuoso para recordar y honrar.",
+  "huellitas-eternas": "Para recordar a una mascota con cariño.",
 };
+
+function sealIcon(seal: Template["seal"]) {
+  switch (seal) {
+    case "star":
+      return "★";
+    case "flower":
+      return "❀";
+    case "paw":
+      return "🐾";
+    case "olive":
+      return "🌿";
+    case "gift":
+      return "🎁";
+    case "heart":
+    default:
+      return "♥";
+  }
+}
 
 function motif(template: Template) {
   switch (template.id) {
@@ -26,16 +47,34 @@ function motif(template: Template) {
     case "pedida-noviazgo":
       return <span className="font-hand text-base text-[#8A6230]">¿Quieres?</span>;
     case "perdoname":
-      return <span className="text-sm text-[#7FA6C4]">❦</span>;
+      return <span className="text-sm text-[#7FA6C4]">🕊</span>;
     case "cumpleanos-amor":
-      return <span className="text-sm text-[#D88A5B]">✦ ✧</span>;
+      return <span className="text-sm text-[#D88A5B]">🎂</span>;
     case "a-distancia":
-      return <span className="text-[11px] tracking-[0.2em] text-[#8C7AB8]">· · · ✈ · · ·</span>;
+      return <span className="text-[11px] tracking-[0.2em] text-[#8C7AB8]">· · ✈ · ·</span>;
+    case "siempre-en-mi-corazon":
+      return <span className="text-sm text-[#8A8F99]">★</span>;
+    case "huellitas-eternas":
+      return <span className="text-sm text-[#9A7658]">🐾</span>;
+    case "gracias-mama":
+      return <span className="text-sm text-[#D07A95]">❀</span>;
+    case "mi-heroe-papa":
+      return <span className="text-sm text-[#6E93AE]">★</span>;
+    case "abuelos-inolvidables":
+      return <span className="text-sm text-[#7E925F]">🌿</span>;
+    case "nuestra-historia":
+      return <span className="text-sm text-[#B06A7D]">♥</span>;
+    case "feliz-cumpleanos":
+      return <span className="text-sm text-[#D59A4A]">🎁</span>;
+    case "gracias-por-existir":
+      return <span className="text-sm text-[#C06F8A]">❀</span>;
+    default:
+      return <span className="text-sm text-[#B3173A]">♥</span>;
   }
 }
 
 function EnvelopeThumb({ template }: { template: Template }) {
-  const dark = template.id === "pedida-noviazgo" || template.id === "perdoname" || template.id === "cumpleanos-amor" || template.id === "a-distancia";
+  const dark = ["pedida-noviazgo", "perdoname", "cumpleanos-amor", "a-distancia", "gracias-mama", "mi-heroe-papa", "abuelos-inolvidables", "nuestra-historia", "feliz-cumpleanos", "gracias-por-existir", "siempre-en-mi-corazon", "huellitas-eternas"].includes(template.id);
   const ink = dark ? "#451328" : "#FFF7F8";
   const seal = template.id === "pedida-noviazgo" ? "#D4AE62" : "#EBC57F";
   return (
@@ -49,7 +88,7 @@ function EnvelopeThumb({ template }: { template: Template }) {
       </svg>
       <div className="absolute left-1/2 top-[52%] z-10 -translate-x-1/2 -translate-y-1/2">
         <div className="flex h-11 w-11 items-center justify-center rounded-full shadow-[0_4px_10px_rgba(40,16,8,0.25)]" style={{ background: `radial-gradient(circle at 35% 30%, #FBE7A8, ${seal} 45%, #B07A3A)` }}>
-          <span className="text-sm text-[#A86A31]">♥</span>
+          <span className="text-sm text-[#A86A31]">{sealIcon(template.seal)}</span>
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-4 text-center">
@@ -64,10 +103,16 @@ function EnvelopeThumb({ template }: { template: Template }) {
 
 export function TemplateCatalog({ templates, showNotes = false }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<TemplateCategory | "todas">("todas");
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   const openTemplate = templates.find((t) => t.id === openId) || null;
+
+  const filtered = useMemo(
+    () => (activeCategory === "todas" ? templates : templates.filter((t) => t.category === activeCategory)),
+    [templates, activeCategory]
+  );
 
   useEffect(() => {
     if (openId) {
@@ -81,52 +126,96 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
     if (lastTrigger.current) lastTrigger.current.focus();
   }, [openId]);
 
+  const categories: { id: TemplateCategory | "todas"; label: string }[] = [
+    { id: "todas", label: "Todas" },
+    ...TEMPLATE_CATEGORIES,
+  ];
+
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {templates.map((template) => (
-          <article
-            key={template.id}
-            className="flex flex-col rounded-[1.5rem] border border-[#EADCDD] bg-[#FFFDF9] p-5 shadow-[0_2px_10px_rgba(69,19,40,0.04)]"
-          >
-            <div className="rounded-[1.25rem] p-5" style={{ backgroundColor: template.paperColor }}>
-              <EnvelopeThumb template={template} />
-            </div>
+      <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
+        <aside className="lg:sticky lg:top-24">
+          <p className="text-sm font-bold tracking-[0.12em] text-[#891339] uppercase">Temáticas</p>
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+            {categories.map((cat) => {
+              const active = activeCategory === cat.id;
+              const count = cat.id === "todas" ? templates.length : templates.filter((t) => t.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={[
+                    "flex min-h-11 shrink-0 items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors",
+                    active
+                      ? "border-[#C81443] bg-[#FFF4F6] text-[#891339]"
+                      : "border-[#EADCDD] bg-white/80 text-[#67414B] hover:bg-[#FFF9FA] hover:text-[#451328]",
+                  ].join(" ")}
+                  aria-pressed={active}
+                >
+                  <span>{cat.label}</span>
+                  <span className={["rounded-full px-2 py-0.5 text-[11px]", active ? "bg-[#F7DCE2] text-[#891339]" : "bg-[#F7F0F1] text-[#7A6168]"].join(" ")}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
 
-            <div className="mt-5 flex items-start justify-between gap-3">
-              <h2 className="font-display text-2xl leading-tight text-[#451328]">{template.name}</h2>
-              <span
-                className="mt-1 inline-block h-3 w-3 shrink-0 rounded-full ring-2 ring-white"
-                style={{ backgroundColor: template.envelopeColor }}
-                aria-label={`Color de plantilla: ${template.name}`}
-                title={template.name}
-              />
-            </div>
-            <p className="mt-2 text-base leading-7 text-[#67414B]">{template.shortDescription}</p>
-            {showNotes && notes[template.id] && (
-              <p className="mt-2 text-sm leading-6 text-[#6A4F58]">{notes[template.id]}</p>
-            )}
+        <div>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="text-sm text-[#67414B]">
+              Mostrando <span className="font-semibold text-[#451328]">{filtered.length}</span> {filtered.length === 1 ? "plantilla" : "plantillas"}
+            </p>
+          </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={(e) => {
-                  lastTrigger.current = e.currentTarget;
-                  setOpenId(template.id);
-                }}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] bg-white px-4 py-3 text-sm font-bold text-[#451328] transition-colors hover:bg-[#F7E5E6]"
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((template) => (
+              <article
+                key={template.id}
+                className="flex flex-col rounded-[1.5rem] border border-[#EADCDD] bg-[#FFFDF9] p-5 shadow-[0_2px_10px_rgba(69,19,40,0.04)]"
               >
-                {copy.templates.viewExample}
-              </button>
-              <Link
-                href={`/crear/${template.id}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C81443] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#A10E35]"
-              >
-                {copy.templates.useTemplate}
-              </Link>
-            </div>
-          </article>
-        ))}
+                <div className="rounded-[1.25rem] p-5" style={{ backgroundColor: template.paperColor }}>
+                  <EnvelopeThumb template={template} />
+                </div>
+
+                <div className="mt-5 flex items-start justify-between gap-3">
+                  <h2 className="font-display text-2xl leading-tight text-[#451328]">{template.name}</h2>
+                  <span
+                    className="mt-1 inline-block h-3 w-3 shrink-0 rounded-full ring-2 ring-white"
+                    style={{ backgroundColor: template.envelopeColor }}
+                    aria-label={`Color de plantilla: ${template.name}`}
+                    title={template.name}
+                  />
+                </div>
+                <p className="mt-2 text-base leading-7 text-[#67414B]">{template.shortDescription}</p>
+                {showNotes && notes[template.id] && (
+                  <p className="mt-2 text-sm leading-6 text-[#6A4F58]">{notes[template.id]}</p>
+                )}
+
+                <div className="mt-6 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      lastTrigger.current = e.currentTarget;
+                      setOpenId(template.id);
+                    }}
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8B7C0] bg-white px-4 py-3 text-sm font-bold text-[#451328] transition-colors hover:bg-[#F7E5E6]"
+                  >
+                    {copy.templates.viewExample}
+                  </button>
+                  <Link
+                    href={`/crear/${template.id}`}
+                    className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C81443] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#A10E35]"
+                  >
+                    {copy.templates.useTemplate}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
       {openTemplate && (
@@ -151,7 +240,7 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
               >
                 <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-[#8A6A73]">
                   <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 shadow-sm">
-                    <span aria-hidden="true">♫</span> Piano suave
+                    <span aria-hidden="true">♪</span> Piano suave
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>Se abre como un sobre sellado</span>

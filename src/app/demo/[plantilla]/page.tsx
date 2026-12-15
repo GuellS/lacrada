@@ -28,6 +28,14 @@ const themes: Record<string, StyleSettings["theme"]> = {
   perdoname: "noche",
   "cumpleanos-amor": "crema",
   "a-distancia": "noche",
+  "siempre-en-mi-corazon": "noche",
+  "huellitas-eternas": "crema",
+  "gracias-mama": "rosa",
+  "mi-heroe-papa": "noche",
+  "abuelos-inolvidables": "crema",
+  "nuestra-historia": "vino",
+  "feliz-cumpleanos": "crema",
+  "gracias-por-existir": "rosa",
 };
 
 const fonts: Record<string, StyleSettings["font"]> = {
@@ -37,6 +45,14 @@ const fonts: Record<string, StyleSettings["font"]> = {
   perdoname: "moderna",
   "cumpleanos-amor": "manuscrita",
   "a-distancia": "moderna",
+  "siempre-en-mi-corazon": "clasica",
+  "huellitas-eternas": "manuscrita",
+  "gracias-mama": "manuscrita",
+  "mi-heroe-papa": "moderna",
+  "abuelos-inolvidables": "clasica",
+  "nuestra-historia": "clasica",
+  "feliz-cumpleanos": "moderna",
+  "gracias-por-existir": "manuscrita",
 };
 
 const people: Record<string, { to: string; from: string; nickname: string; start: string }> = {
@@ -46,6 +62,14 @@ const people: Record<string, { to: string; from: string; nickname: string; start
   perdoname: { to: "Valentina", from: "Nicolás", nickname: "Mi amor", start: "2021-08-07" },
   "cumpleanos-amor": { to: "Martina", from: "Diego", nickname: "Mi vida", start: "2020-11-03" },
   "a-distancia": { to: "Emma", from: "Tomás", nickname: "Mi amor a la distancia", start: "2021-05-20" },
+  "siempre-en-mi-corazon": { to: "Abuela Rosa", from: "Tu familia", nickname: "Siempre en nuestro corazón", start: "1950-05-10" },
+  "huellitas-eternas": { to: "Luna", from: "Tu familia", nickname: "Mi compañera peluda", start: "2016-03-12" },
+  "gracias-mama": { to: "Mamá", from: "Tu hija", nickname: "Mi lugar seguro", start: "2000-01-01" },
+  "mi-heroe-papa": { to: "Papá", from: "Tu hijo", nickname: "Mi ejemplo", start: "2000-01-01" },
+  "abuelos-inolvidables": { to: "Abuelos", from: "Su familia", nickname: "Nuestro tesoro", start: "1960-06-01" },
+  "nuestra-historia": { to: "Nosotros", from: "Con amor", nickname: "Nuestra historia", start: "2022-01-15" },
+  "feliz-cumpleanos": { to: "Laura", from: "Tus amigos", nickname: "Alguien muy especial", start: "1998-08-20" },
+  "gracias-por-existir": { to: "Mariana", from: "Con gratitud", nickname: "Persona especial", start: "2023-04-10" },
 };
 
 type DemoExtras = {
@@ -141,6 +165,116 @@ const extras: Record<TemplateId, DemoExtras> = {
     ],
     secret: "Donde sea que estés, una parte de mí ya está contigo.",
   },
+  "siempre-en-mi-corazon": {
+    reasons: [
+      "Por los momentos que compartimos y que guardo con cariño.",
+      "Por lo que me enseñaste sin darte cuenta.",
+      "Por el amor que sigue presente en mi vida.",
+      "Porque tu recuerdo me acompaña en los días importantes.",
+    ],
+    timeline: [
+      { id: "r1", date: "1950-05-10", text: "Un día especial que marcó nuestra historia." },
+      { id: "r2", date: "2000-06-15", text: "Un recuerdo familiar que siempre me hace sonreír." },
+      { id: "r3", date: "2020-12-24", text: "Un momento juntos que guardo en el corazón." },
+    ],
+    secret: "Gracias por haber sido parte de mi vida. Tu recuerdo sigue vivo en mí.",
+  },
+  "huellitas-eternas": {
+    reasons: [
+      "Por la alegría que traías a cada día.",
+      "Por tu compañía en los momentos tranquilos.",
+      "Por la forma tan bonita en que querías.",
+      "Porque dejaste huellas que no se borran.",
+    ],
+    timeline: [
+      { id: "h1", date: "2016-03-12", text: "El día en que llegaste a casa." },
+      { id: "h2", date: "2019-07-20", text: "Uno de tantos días felices juntos." },
+      { id: "h3", date: "2024-11-05", text: "Un recuerdo tuyo que siempre me va a acompañar." },
+    ],
+    secret: "Siempre vas a ser parte de mi familia.",
+  },
+  "gracias-mama": {
+    reasons: [
+      "Por tu amor en cada etapa de mi vida.",
+      "Por tu paciencia, incluso cuando no era fácil.",
+      "Por los cuidados que a veces no vi en su momento.",
+      "Porque siempre has sido un lugar seguro para mí.",
+    ],
+    timeline: [
+      { id: "m1", date: "2000-01-01", text: "Desde el primer día, estuviste ahí para mí." },
+      { id: "m2", date: "2010-05-10", text: "Un momento en el que tu apoyo lo cambió todo." },
+      { id: "m3", date: "2024-05-12", text: "Hoy, agradeciendo todo lo que has hecho por mí." },
+    ],
+    secret: "Todo lo bueno que hay en mí también tiene algo de ti.",
+  },
+  "mi-heroe-papa": {
+    reasons: [
+      "Por tu ejemplo cuando más lo necesité.",
+      "Por tus consejos, incluso los que entendí después.",
+      "Por tu forma de estar presente.",
+      "Porque me enseñaste a seguir adelante.",
+    ],
+    timeline: [
+      { id: "p1", date: "2000-01-01", text: "Uno de mis primeros recuerdos contigo." },
+      { id: "p2", date: "2012-06-17", text: "Un momento en el que aprendí algo importante de ti." },
+      { id: "p3", date: "2024-06-16", text: "Hoy quiero decirte lo mucho que te admiro." },
+    ],
+    secret: "Gracias por ser mi ejemplo. Me siento orgulloso de ser tu hijo/a.",
+  },
+  "abuelos-inolvidables": {
+    reasons: [
+      "Por sus historias que nos hicieron imaginar otros tiempos.",
+      "Por sus abrazos y su cariño sincero.",
+      "Por las enseñanzas que siguen con nosotros.",
+      "Porque su amor dejó raíces en nuestra familia.",
+    ],
+    timeline: [
+      { id: "ab1", date: "1960-06-01", text: "El comienzo de una historia familiar que nos marcó." },
+      { id: "ab2", date: "1995-12-24", text: "Una reunión familiar que todavía recordamos." },
+      { id: "ab3", date: "2024-07-26", text: "Un recuerdo que nos hace sonreír cada vez que lo contamos." },
+    ],
+    secret: "Su amor sigue presente en cada uno de nosotros.",
+  },
+  "nuestra-historia": {
+    reasons: [
+      "Por cómo empezó todo, sin imaginar lo que vendría.",
+      "Por los momentos simples que se volvieron inolvidables.",
+      "Por lo que hemos aprendido juntos.",
+      "Porque nuestra historia vale la pena guardarse.",
+    ],
+    timeline: [
+      { id: "n1", date: "2022-01-15", text: "El día en que empezó nuestra historia." },
+      { id: "n2", date: "2023-06-10", text: "Un momento que nos hizo sentir más cerca." },
+      { id: "n3", date: "2025-01-15", text: "Un recuerdo más para seguir construyendo lo nuestro." },
+    ],
+    secret: "Lo mejor de esta historia es que todavía nos falta mucho por vivir.",
+  },
+  "feliz-cumpleanos": {
+    reasons: [
+      "Por tu forma de hacer más ligeros los días.",
+      "Por lo especial que eres para quienes te rodean.",
+      "Por los momentos bonitos que compartimos.",
+      "Porque hoy merece celebrarse tu vida.",
+    ],
+    timeline: [
+      { id: "fc1", date: "2022-08-20", text: "Un recuerdo bonito que compartimos." },
+      { id: "fc2", date: "2024-08-20", text: "Otro cumpleaños celebrando lo especial que eres." },
+    ],
+    secret: "Ojalá la vida te devuelva multiplicado todo lo bonito que das.",
+  },
+  "gracias-por-existir": {
+    reasons: [
+      "Por tu forma de estar cuando hace falta.",
+      "Por lo que aportas a mi vida sin darte cuenta.",
+      "Por los momentos compartidos.",
+      "Porque tu presencia hace una diferencia real.",
+    ],
+    timeline: [
+      { id: "g1", date: "2023-04-10", text: "Un momento en el que tu presencia marcó la diferencia." },
+      { id: "g2", date: "2024-10-05", text: "Un recuerdo que me hizo valorar aún más tenerte cerca." },
+    ],
+    secret: "Gracias por ser tú. Eso ya es mucho.",
+  },
 };
 
 export default async function DemoPage({ params }: Props) {
@@ -148,8 +282,15 @@ export default async function DemoPage({ params }: Props) {
   const template = getTemplateById(plantilla);
   if (!template) notFound();
 
-  const demo = extras[template.id];
-  const persona = people[template.id];
+  const demo = extras[template.id] ?? {
+    reasons: ["Por lo que significas para mí.", "Por los momentos que compartimos.", "Por lo que haces especial mi vida."],
+    timeline: [
+      { id: "d1", date: "2024-01-01", text: "Un momento que guardo con cariño." },
+      { id: "d2", date: "2025-01-01", text: "Otro recuerdo que vale la pena conservar." },
+    ],
+    secret: "Gracias por ser parte de mi vida.",
+  };
+  const persona = people[template.id] ?? { to: "Alguien especial", from: "Con cariño", nickname: "Persona especial", start: "2024-01-01" };
 
   const draft: LetterDraft = {
     ...createDraft(template.id),

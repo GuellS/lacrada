@@ -220,6 +220,267 @@ export const templateContent: Record<TemplateId, TemplateContent> = {
     defaultSecret: "Si pudiera, te abrazaría ahora mismo.",
     closing: "Contando los días,",
   },
+  "siempre-en-mi-corazon": {
+    id: "siempre-en-mi-corazon",
+    defaultHeroLine: "Hay personas que se quedan para siempre, incluso cuando ya no están.",
+    defaultParticles: "stars",
+    defaultTitle: "Siempre en mi corazón",
+    defaultMessage:
+      "Tu ausencia se siente, pero tu amor sigue aquí conmigo. Gracias por cada recuerdo, por cada enseñanza y por cada momento que compartimos.\n\nAunque ya no estés, tu huella vive en mi vida y en mi corazón.",
+    suggestions: [
+      {
+        label: "Cariñoso",
+        title: "Siempre en mi corazón",
+        message:
+          "Tu ausencia se siente, pero tu amor sigue aquí conmigo. Gracias por cada recuerdo, por cada enseñanza y por cada momento que compartimos.\n\nAunque ya no estés, tu huella vive en mi vida y en mi corazón.",
+      },
+      {
+        label: "Sencillo",
+        title: "Te recuerdo con amor",
+        message:
+          "Hoy quiero dedicarte estas palabras para honrar tu vida y todo lo que significaste para mí.\n\nTe llevo conmigo en los recuerdos más bonitos y en lo que me enseñaste.",
+      },
+    ],
+    defaultReasons: [
+      "Por los momentos que compartimos.",
+      "Por lo que me enseñaste.",
+      "Por el amor que dejó huella en mi vida.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Un recuerdo bonito que guardo contigo" },
+      { id: "t2", date: "", text: "Un momento que siempre llevaré en mi corazón" },
+    ],
+    defaultSecret: "Te extraño, pero también te agradezco por todo lo que fuiste en mi vida.",
+    closing: "Con todo mi amor,",
+  },
+  "huellitas-eternas": {
+    id: "huellitas-eternas",
+    defaultHeroLine: "Algunas huellas no se borran nunca.",
+    defaultParticles: "sparkles",
+    defaultTitle: "Tus huellitas se quedan conmigo",
+    defaultMessage:
+      "Gracias por tu compañía, por tu alegría y por cada momento que hiciste más bonito. Tu forma de querer era única y dejó una huella enorme en mi vida.\n\nSiempre te voy a recordar con amor.",
+    suggestions: [
+      {
+        label: "Tierno",
+        title: "Tus huellitas se quedan conmigo",
+        message:
+          "Gracias por tu compañía, por tu alegría y por cada momento que hiciste más bonito. Tu forma de querer era única y dejó una huella enorme en mi vida.\n\nSiempre te voy a recordar con amor.",
+      },
+      {
+        label: "Sencillo",
+        title: "Gracias por acompañarme",
+        message:
+          "Fuiste parte de mi vida y de mi rutina de una forma muy especial. Te extraño, pero agradezco cada recuerdo que me dejaste.\n\nTus huellitas se quedan para siempre conmigo.",
+      },
+    ],
+    defaultReasons: [
+      "Por la alegría que traías a mis días.",
+      "Por tu compañía incondicional.",
+      "Por las huellitas que dejaste en mi corazón.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "El día en que llegaste a mi vida" },
+      { id: "t2", date: "", text: "Un recuerdo feliz que guardo contigo" },
+    ],
+    defaultSecret: "Gracias por tanto amor en tan poco tiempo.",
+    closing: "Con cariño infinito,",
+  },
+  "gracias-mama": {
+    id: "gracias-mama",
+    defaultHeroLine: "Hay abrazos que se sienten toda la vida.",
+    defaultParticles: "petals",
+    defaultTitle: "Gracias por tanto, mamá",
+    defaultMessage:
+      "Gracias por tu amor, por tu paciencia y por estar siempre. Hay cosas que solo entendí con el tiempo, y una de ellas es lo mucho que has hecho por mí.\n\nHoy quiero decirte que te valoro, te admiro y te quiero muchísimo.",
+    suggestions: [
+      {
+        label: "Agradecido",
+        title: "Gracias por tanto, mamá",
+        message:
+          "Gracias por tu amor, por tu paciencia y por estar siempre. Hay cosas que solo entendí con el tiempo, y una de ellas es lo mucho que has hecho por mí.\n\nHoy quiero decirte que te valoro, te admiro y te quiero muchísimo.",
+      },
+      {
+        label: "Cariñoso",
+        title: "Mamá, esto es para ti",
+        message:
+          "Tu cariño ha sido un lugar seguro en mi vida. Gracias por cuidarme, por escucharme y por darme tanto.\n\nTe llevo siempre en mi corazón.",
+      },
+    ],
+    defaultReasons: [
+      "Por tu amor incondicional.",
+      "Por tu fuerza y tu paciencia.",
+      "Por todo lo que has hecho por mí.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Un recuerdo bonito contigo" },
+      { id: "t2", date: "", text: "Una enseñanza que siempre me acompaña" },
+    ],
+    defaultSecret: "Eres una de las mejores partes de mi vida.",
+    closing: "Con todo mi amor,",
+  },
+  "mi-heroe-papa": {
+    id: "mi-heroe-papa",
+    defaultHeroLine: "Algunos héroes no usan capa: se llaman papá.",
+    defaultParticles: "sparkles",
+    defaultTitle: "Mi héroe, papá",
+    defaultMessage:
+      "Gracias por tu ejemplo, por tu fuerza y por cada consejo que me ha acompañado. A veces no lo digo tanto como debería, pero valoro muchísimo todo lo que haces.\n\nEres una persona muy importante en mi vida.",
+    suggestions: [
+      {
+        label: "Admiración",
+        title: "Mi héroe, papá",
+        message:
+          "Gracias por tu ejemplo, por tu fuerza y por cada consejo que me ha acompañado. A veces no lo digo tanto como debería, pero valoro muchísimo todo lo que haces.\n\nEres una persona muy importante en mi vida.",
+      },
+      {
+        label: "Cercano",
+        title: "Gracias, papá",
+        message:
+          "Quise dedicarte estas palabras para recordarte lo mucho que significas para mí. Gracias por estar, por guiarme y por apoyarme.\n\nTe quiero y te admiro.",
+      },
+    ],
+    defaultReasons: [
+      "Por tu ejemplo.",
+      "Por tu apoyo en los momentos importantes.",
+      "Por la fuerza que me inspiras.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Un recuerdo que guardo contigo" },
+      { id: "t2", date: "", text: "Un consejo tuyo que me marcó" },
+    ],
+    defaultSecret: "Siempre voy a estar agradecido por tenerte en mi vida.",
+    closing: "Con admiración y cariño,",
+  },
+  "abuelos-inolvidables": {
+    id: "abuelos-inolvidables",
+    defaultHeroLine: "Los recuerdos con ustedes son un tesoro que no se pierde.",
+    defaultParticles: "petals",
+    defaultTitle: "Abuelos inolvidables",
+    defaultMessage:
+      "Sus historias, sus abrazos y sus enseñanzas viven en nosotros. Gracias por el amor que sembraron y por los recuerdos que nos siguen acompañando.\n\nLo que compartimos con ustedes siempre será parte de nuestra familia.",
+    suggestions: [
+      {
+        label: "Familiar",
+        title: "Abuelos inolvidables",
+        message:
+          "Sus historias, sus abrazos y sus enseñanzas viven en nosotros. Gracias por el amor que sembraron y por los recuerdos que nos siguen acompañando.\n\nLo que compartimos con ustedes siempre será parte de nuestra familia.",
+      },
+      {
+        label: "Agradecido",
+        title: "Gracias por tanto",
+        message:
+          "Hay recuerdos que se quedan para siempre, y muchos de los más bonitos son con ustedes. Gracias por su cariño, por su tiempo y por todo lo que nos han enseñado.\n\nLos queremos mucho.",
+      },
+    ],
+    defaultReasons: [
+      "Por sus historias y enseñanzas.",
+      "Por el cariño que siempre han dado.",
+      "Por los recuerdos que guardamos en familia.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Un recuerdo familiar inolvidable" },
+      { id: "t2", date: "", text: "Una enseñanza que nos dejó huella" },
+    ],
+    defaultSecret: "Su amor sigue vivo en nuestra familia.",
+    closing: "Con mucho cariño,",
+  },
+  "nuestra-historia": {
+    id: "nuestra-historia",
+    defaultHeroLine: "Cada recuerdo es una página más de lo nuestro.",
+    defaultParticles: "hearts",
+    defaultTitle: "Nuestra historia",
+    defaultMessage:
+      "Cada foto, cada fecha y cada recuerdo cuentan algo de lo que hemos vivido. Hay momentos pequeños que se volvieron grandes solo por compartirlos juntos.\n\nEsta es una forma bonita de guardar lo que somos y lo que hemos construido.",
+    suggestions: [
+      {
+        label: "Romántico",
+        title: "Nuestra historia",
+        message:
+          "Cada foto, cada fecha y cada recuerdo cuentan algo de lo que hemos vivido. Hay momentos pequeños que se volvieron grandes solo por compartirlos juntos.\n\nEsta es una forma bonita de guardar lo que somos y lo que hemos construido.",
+      },
+      {
+        label: "Sencillo",
+        title: "Lo que hemos vivido",
+        message:
+          "Quise guardar algunos momentos que significan mucho para mí. Cada recuerdo me hace sonreír y me recuerda lo bonito que es tener esta historia contigo.\n\nGracias por ser parte de ella.",
+      },
+    ],
+    defaultReasons: [
+      "Por los momentos que hemos compartido.",
+      "Por lo que hemos construido juntos.",
+      "Por lo que todavía nos falta vivir.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Cómo empezó todo" },
+      { id: "t2", date: "", text: "Un momento que marcó nuestra historia" },
+      { id: "t3", date: "", text: "Un recuerdo que siempre vamos a guardar" },
+    ],
+    defaultSecret: "Lo mejor de esta historia es que sigue escribiéndose.",
+    closing: "Con amor,",
+  },
+  "feliz-cumpleanos": {
+    id: "feliz-cumpleanos",
+    defaultHeroLine: "Hoy se celebra tu vida y todo lo que eres.",
+    defaultParticles: "confetti",
+    defaultTitle: "Feliz cumpleaños",
+    defaultMessage:
+      "Hoy celebro tu vida y lo especial que eres. Ojalá este nuevo año te traiga alegría, salud y momentos que te hagan sonreír de verdad.\n\nGracias por ser parte de mi vida.",
+    suggestions: [
+      {
+        label: "Festivo",
+        title: "Feliz cumpleaños",
+        message:
+          "Hoy celebro tu vida y lo especial que eres. Ojalá este nuevo año te traiga alegría, salud y momentos que te hagan sonreír de verdad.\n\nGracias por ser parte de mi vida.",
+      },
+      {
+        label: "Cariñoso",
+        title: "Hoy es tu día",
+        message:
+          "Quise dedicarte este detalle para recordarte lo mucho que te aprecio. Que hoy te sientas celebrado, querido y rodeado de cosas bonitas.\n\n¡Feliz cumpleaños!",
+      },
+    ],
+    defaultReasons: [
+      "Por la alegría que compartes.",
+      "Por lo especial que eres.",
+      "Por los buenos momentos que dejas.",
+    ],
+    defaultTimeline: [
+      { id: "t1", date: "", text: "Un recuerdo bonito contigo" },
+    ],
+    defaultSecret: "Que este nuevo año te sorprenda con cosas hermosas.",
+    closing: "Con mucho cariño,",
+  },
+  "gracias-por-existir": {
+    id: "gracias-por-existir",
+    defaultHeroLine: "Hay personas que hacen la vida más bonita solo por estar.",
+    defaultParticles: "sparkles",
+    defaultTitle: "Gracias por existir",
+    defaultMessage:
+      "Quería tomar un momento para decirte lo mucho que valoro tu presencia en mi vida. Gracias por lo que eres, por lo que das y por lo que significas para mí.\n\nA veces no lo decimos suficiente, pero personas como tú hacen una diferencia enorme.",
+    suggestions: [
+      {
+        label: "Agradecido",
+        title: "Gracias por existir",
+        message:
+          "Quería tomar un momento para decirte lo mucho que valoro tu presencia en mi vida. Gracias por lo que eres, por lo que das y por lo que significas para mí.\n\nA veces no lo decimos suficiente, pero personas como tú hacen una diferencia enorme.",
+      },
+      {
+        label: "Cercano",
+        title: "Gracias por estar",
+        message:
+          "Tu presencia ha significado más de lo que imaginas. Gracias por acompañarme, por escucharme y por ser alguien importante en mi vida.\n\nMe alegra mucho tenerte cerca.",
+      },
+    ],
+    defaultReasons: [
+      "Por tu forma de estar.",
+      "Por lo que aportas a mi vida.",
+      "Por ser alguien importante para mí.",
+    ],
+    defaultTimeline: [],
+    defaultSecret: "Tu presencia vale más de lo que imaginas.",
+    closing: "Gracias de corazón,",
+  }
 };
 
 export function getTemplateContent(id: TemplateId): TemplateContent {

@@ -66,10 +66,13 @@ export function getWidget(templateId: TemplateId | string): LetterWidget {
     case "pedida-noviazgo":
       return "proposal";
     case "cumpleanos-amor":
+    case "feliz-cumpleanos":
       return "candles";
     case "a-distancia":
       return "distance";
     case "perdoname":
+    case "siempre-en-mi-corazon":
+    case "huellitas-eternas":
       return "hug";
     default:
       return "hearts";
