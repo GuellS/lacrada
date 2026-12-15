@@ -25,8 +25,8 @@ export const PRICING = {
     {
       id: "esencial",
       name: "Esencial",
-      priceUsd: 4.70,
-      priceCop: 16483,
+      priceUsd: 4.99,
+      priceCop: 17440,
       currencyBase: "USD",
       description: "Lo esencial para decir lo que sientes, con un detalle hermoso.",
       features: [
