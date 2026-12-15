@@ -133,10 +133,10 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
 
   return (
     <>
-      <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
-        <aside className="lg:sticky lg:top-24">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <aside className="min-w-0 lg:sticky lg:top-24">
           <p className="text-sm font-bold tracking-[0.12em] text-[#891339] uppercase">Temáticas</p>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+          <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {categories.map((cat) => {
               const active = activeCategory === cat.id;
               const count = cat.id === "todas" ? templates.length : templates.filter((t) => t.category === cat.id).length;
@@ -146,15 +146,15 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
                   className={[
-                    "flex min-h-11 shrink-0 items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors",
+                    "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-left text-[13px] font-semibold transition-colors sm:min-h-11 sm:px-4 sm:text-sm lg:w-full lg:justify-between lg:rounded-2xl",
                     active
                       ? "border-[#C81443] bg-[#FFF4F6] text-[#891339]"
                       : "border-[#EADCDD] bg-white/80 text-[#67414B] hover:bg-[#FFF9FA] hover:text-[#451328]",
                   ].join(" ")}
                   aria-pressed={active}
                 >
-                  <span>{cat.label}</span>
-                  <span className={["rounded-full px-2 py-0.5 text-[11px]", active ? "bg-[#F7DCE2] text-[#891339]" : "bg-[#F7F0F1] text-[#7A6168]"].join(" ")}>
+                  <span className="whitespace-nowrap">{cat.label}</span>
+                  <span className={["rounded-full px-2 py-0.5 text-[11px] leading-none", active ? "bg-[#F7DCE2] text-[#891339]" : "bg-[#F7F0F1] text-[#7A6168]"].join(" ")}>
                     {count}
                   </span>
                 </button>
@@ -163,7 +163,7 @@ export function TemplateCatalog({ templates, showNotes = false }: Props) {
           </div>
         </aside>
 
-        <div>
+        <div className="min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
             <p className="text-sm text-[#67414B]">
               Mostrando <span className="font-semibold text-[#451328]">{filtered.length}</span> {filtered.length === 1 ? "plantilla" : "plantillas"}
